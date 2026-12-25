@@ -1,0 +1,279 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<title>만수앤코 · 사주 수첩</title>
+<meta name="description" content="만수 도사의 사주 수첩 — 만수야 내 팔자 좀(강아지 사주 · 보호자 궁합)과 청월 사주첩(정통 사주 · 두 사람 궁합).">
+<meta name="theme-color" content="#F6EBD8">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="만수앤코">
+<meta property="og:locale" content="ko_KR">
+<meta property="og:title" content="만수앤코 · 만수 도사의 사주 수첩">
+<meta property="og:description" content="만수 도사의 사주 수첩 — 만수야 내 팔자 좀(강아지 사주 · 보호자 궁합)과 청월 사주첩(정통 사주 · 두 사람 궁합).">
+<meta property="og:url" content="https://mansuandco.github.io/">
+<meta property="og:image" content="https://mansuandco.github.io/assets/og-home.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="만수앤코 · 만수 도사의 사주 수첩">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="canonical" href="https://mansuandco.github.io/">
+<link rel="icon" type="image/svg+xml" href="./favicon.svg">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/pretendard@1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Hahmlet:wght@400;500;600;700&family=Jua&display=swap">
+<style>
+:root {
+  color-scheme: light dark;
+  --bg: #F6EBD8;
+  --bg-glow: #FFF8EA;
+  --ink: #33261A;
+  --ink-soft: #6B5642;
+  --line: #E2CEAC;
+  --dog-bg: #FFF4E4;
+  --dog-line: #EAD4B4;
+  --dog-accent: #B34C0F;
+  --dog-title: #3B2C1F;
+  --dog-soft: #7A644F;
+  --cw-bg: #EFE6D5;
+  --cw-line: #CFC0A4;
+  --cw-accent: #A42D22;
+  --cw-title: #211C17;
+  --cw-soft: #594F43;
+  --shadow: 0 10px 28px rgba(80, 54, 28, 0.12);
+  --shadow-press: 0 3px 10px rgba(80, 54, 28, 0.12);
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    --bg: #171310;
+    --bg-glow: #221B14;
+    --ink: #F0E6D6;
+    --ink-soft: #B5A692;
+    --line: #3A3027;
+    --dog-bg: #2A2018;
+    --dog-line: #4A3826;
+    --dog-accent: #F0A061;
+    --dog-title: #F7E9D2;
+    --dog-soft: #C8B49A;
+    --cw-bg: #26201A;
+    --cw-line: #443A2C;
+    --cw-accent: #E07A6C;
+    --cw-title: #F0E6D7;
+    --cw-soft: #B5A795;
+    --shadow: 0 10px 28px rgba(0, 0, 0, 0.5);
+    --shadow-press: 0 3px 10px rgba(0, 0, 0, 0.5);
+  }
+}
+
+* { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+
+html, body { margin: 0; }
+
+body {
+  min-height: 100vh;
+  min-height: 100dvh;
+  background:
+    radial-gradient(120% 70% at 50% -10%, var(--bg-glow) 0%, var(--bg) 62%) fixed;
+  color: var(--ink);
+  font-family: 'Pretendard Variable', Pretendard, -apple-system, BlinkMacSystemFont, "Apple SD Gothic Neo", "Noto Sans KR", sans-serif;
+  line-height: 1.5;
+  -webkit-font-smoothing: antialiased;
+}
+
+.wrap {
+  max-width: 720px;
+  margin: 0 auto;
+  padding: 0 18px;
+  padding-bottom: calc(26px + env(safe-area-inset-bottom));
+  min-height: 100vh;
+  min-height: 100dvh;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+}
+
+header.brand {
+  text-align: center;
+  padding: calc(34px + env(safe-area-inset-top)) 0 24px;
+}
+
+.brand-name {
+  margin: 0;
+  font-family: Jua, 'Pretendard Variable', Pretendard, sans-serif;
+  font-size: clamp(38px, 11vw, 52px);
+  font-weight: 400;
+  letter-spacing: -0.02em;
+  line-height: 1.15;
+  color: var(--ink);
+}
+
+.brand-sub {
+  margin: 10px 0 0;
+  font-size: 15.5px;
+  font-weight: 500;
+  color: var(--ink-soft);
+  word-break: keep-all;
+}
+
+.cards {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 16px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.card { min-width: 0; }
+
+/* 큰 탭 카드 — 카드 전체가 링크 */
+.app-card {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  min-height: 132px;
+  padding: 22px 20px;
+  border-radius: 22px;
+  border: 1.5px solid var(--dog-line);
+  background: var(--dog-bg);
+  color: var(--dog-title);
+  text-decoration: none;
+  box-shadow: var(--shadow);
+  transition: transform 0.12s ease, box-shadow 0.12s ease;
+  -webkit-user-select: none;
+  user-select: none;
+}
+
+.app-card.dog { border-color: var(--dog-line); background: var(--dog-bg); color: var(--dog-title); }
+.app-card.cw  { border-color: var(--cw-line);  background: var(--cw-bg);  color: var(--cw-title); }
+
+.app-card:active {
+  transform: scale(0.985);
+  box-shadow: var(--shadow-press);
+}
+
+.app-card:focus-visible {
+  outline: 3px solid var(--dog-accent);
+  outline-offset: 3px;
+}
+.app-card.cw:focus-visible { outline-color: var(--cw-accent); }
+
+.card-icon {
+  font-size: 40px;
+  line-height: 1;
+  flex: 0 0 auto;
+}
+
+.card-text {
+  flex: 1 1 auto;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+}
+
+.card-name {
+  display: block;
+  margin: 0;
+  font-size: 24px;
+  line-height: 1.25;
+  letter-spacing: -0.02em;
+  word-break: keep-all;
+}
+
+.card-name.dog { font-family: Jua, 'Pretendard Variable', Pretendard, sans-serif; font-weight: 400; color: var(--dog-title); }
+.card-name.cw  { font-family: Hahmlet, 'Pretendard Variable', Pretendard, serif; font-weight: 700; color: var(--cw-title); }
+
+.card-desc {
+  display: block;
+  margin: 7px 0 0;
+  font-size: 14.5px;
+  line-height: 1.5;
+  color: var(--dog-soft);
+  word-break: keep-all;
+}
+.app-card.cw .card-desc { color: var(--cw-soft); }
+
+.card-go {
+  flex: 0 0 auto;
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  font-size: 14px;
+  font-weight: 700;
+  color: var(--dog-accent);
+  white-space: nowrap;
+}
+.app-card.cw .card-go { color: var(--cw-accent); }
+
+.card-go .arrow {
+  font-size: 20px;
+  line-height: 1;
+  transform: translateY(-0.5px);
+}
+
+footer.legal {
+  margin-top: 28px;
+  padding-top: 18px;
+  border-top: 1px solid var(--line);
+  text-align: center;
+  font-size: 12.5px;
+  line-height: 1.6;
+  color: var(--ink-soft);
+  word-break: keep-all;
+}
+
+@media (min-width: 720px) {
+  .cards { grid-template-columns: 1fr 1fr; gap: 18px; }
+  .app-card { flex-direction: column; align-items: flex-start; min-height: 232px; padding: 26px 24px 22px; position: relative; }
+  .card-icon { font-size: 44px; }
+  .card-text { flex: 0 0 auto; }
+  .card-go { margin-top: auto; padding-top: 18px; }
+  .app-card .card-go { width: 100%; justify-content: flex-end; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .app-card { transition: none; }
+}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header class="brand">
+    <h1 class="brand-name">만수앤코</h1>
+    <p class="brand-sub">만수 도사의 사주 수첩 · 재미로 보는 사주와 정통 사주</p>
+  </header>
+
+  <main>
+    <ul class="cards">
+      <li class="card">
+        <a class="app-card dog" href="./mansoo-saju/">
+          <span class="card-icon" aria-hidden="true">🐶</span>
+          <span class="card-text">
+            <span class="card-name dog">만수야 내 팔자 좀</span>
+            <span class="card-desc">무료 반려견 성격 + 보호자 궁합 · 보호자 정통 사주</span>
+          </span>
+          <span class="card-go" aria-hidden="true">보러 가기 <span class="arrow">→</span></span>
+        </a>
+      </li>
+      <li class="card">
+        <a class="app-card cw" href="./cheongwol-saju/">
+          <span class="card-icon" aria-hidden="true">🔮</span>
+          <span class="card-text">
+            <span class="card-name cw">청월 사주첩</span>
+            <span class="card-desc">정통 사주 · 두 사람 궁합 무료 맛보기</span>
+          </span>
+          <span class="card-go" aria-hidden="true">보러 가기 <span class="arrow">→</span></span>
+        </a>
+      </li>
+    </ul>
+  </main>
+
+  <footer class="legal">
+    © 만수앤코 · 반려견 사주는 재미로 보는 사주예요
+  </footer>
+</div>
+</body>
+</html>
