@@ -1200,6 +1200,106 @@ body {
 .pay-link[hidden] {
   display: none;
 }
+
+/* ===== 결제 전 안내 · 계좌이체 · 토스페이먼츠 · 사업자 푸터 ===== */
+.pay-consent {
+  display: flex;
+  align-items: flex-start;
+  gap: 8px;
+  margin: 10px 0 8px;
+  font-size: 12px;
+  line-height: 1.55;
+  color: var(--ink-soft);
+  cursor: pointer;
+}
+.pay-consent[hidden] { display: none; }
+.pay-consent input {
+  width: 18px;
+  height: 18px;
+  flex: 0 0 18px;
+  margin: 2px 0 0;
+  accent-color: var(--seal);
+}
+.pay-consent a { color: var(--seal); font-weight: 700; text-decoration: underline; text-underline-offset: 2px; }
+.pay-consent.shake { animation: consent-shake 0.28s ease; }
+
+.bank-box {
+  margin-top: 10px;
+  padding: 14px;
+  border: 1.5px solid var(--seal);
+  border-radius: 10px;
+  background: var(--bg-elev);
+  font-size: 13.5px;
+  line-height: 1.6;
+}
+.bank-box[hidden] { display: none; }
+.bank-title {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 8px;
+  font-weight: 800;
+  font-size: 15px;
+  margin-bottom: 8px;
+}
+.bank-amount { font-family: Hahmlet, serif; color: var(--seal); font-size: 17px; white-space: nowrap; }
+.bank-row { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; padding: 5px 0; border-top: 1px dashed var(--line); }
+.bank-label { min-width: 54px; color: var(--ink-soft); font-size: 12px; font-weight: 700; }
+.bank-value { font-weight: 700; }
+.bank-account { font-variant-numeric: tabular-nums; letter-spacing: 0.02em; font-size: 15px; }
+.bank-copy {
+  margin-left: auto;
+  border: 1px solid var(--line);
+  border-radius: 99px;
+  background: var(--bg);
+  color: var(--ink);
+  font-family: inherit;
+  font-size: 12px;
+  font-weight: 700;
+  padding: 7px 11px;
+  cursor: pointer;
+}
+.bank-note { margin: 8px 0 10px; font-size: 12.5px; color: var(--ink-soft); }
+.bank-mail-btn {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 44px;
+  border-radius: 10px;
+  background: var(--ink);
+  color: var(--bg-elev);
+  font-weight: 700;
+  font-size: 13.5px;
+  text-align: center;
+  text-decoration: none;
+  padding: 8px 12px;
+  word-break: break-all;
+}
+
+.biz-footer {
+  margin-top: 26px;
+  padding: 16px 12px 2px;
+  border-top: 1px solid var(--line);
+  text-align: center;
+  font-size: 11.5px;
+  line-height: 1.75;
+  color: var(--ink-soft);
+  word-break: keep-all;
+}
+.biz-footer a { color: var(--ink-soft); text-decoration: underline; text-underline-offset: 2px; }
+.biz-footer .biz-links {
+  display: flex;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 4px 10px;
+  margin-bottom: 6px;
+  font-size: 12px;
+  font-weight: 700;
+}
+.biz-footer .biz-links a { text-decoration: none; }
+.biz-footer .biz-links .sep { opacity: 0.45; }
+.biz-footer p { margin: 2px 0; }
+.biz-footer .biz-copy { margin-top: 6px; font-size: 11px; opacity: 0.85; }
 </style>
 </head>
 <body>
@@ -1358,10 +1458,22 @@ body {
             <div class="plan-price">9,900원</div>
           </button>
 
+          <label class="pay-consent" for="payConsentSolo">
+            <input type="checkbox" id="payConsentSolo">
+            <span><strong>결제 전 안내</strong> · 결제(입금 확인) 후 디지털 콘텐츠(상세 리포트)가 제공되며, 열람을 시작하면 단순 변심에 의한 청약철회가 제한됩니다. 이 내용에 동의합니다. <a href="../terms.html" target="_blank" rel="noopener">이용약관</a> · <a href="../refund.html" target="_blank" rel="noopener">환불·취소 정책</a></span>
+          </label>
           <button type="button" class="pay-btn" id="payBtn">4,900원 결제하고 즉시 열람</button>
           <a class="pay-btn pay-link" id="soloPayLinkYear" data-plan="saju_year" href="" hidden>4,900원 결제하고 즉시 열람</a>
           <a class="pay-btn pay-link" id="soloPayLinkFull" data-plan="saju_full" href="" hidden>9,900원 결제하고 즉시 열람</a>
-          <p class="demo-notice">결제 후 즉시 열람 · 실제 결제 연동 전 데모 모드에서는 버튼을 누르면 샘플로 열립니다</p>
+          <div class="bank-box" id="soloBankBox" hidden>
+            <div class="bank-title">계좌이체로 결제하기 <span class="bank-amount" id="soloBankAmount">4,900원</span></div>
+            <div class="bank-row"><span class="bank-label">은행</span><strong class="bank-value">카카오뱅크</strong></div>
+            <div class="bank-row"><span class="bank-label">계좌번호</span><strong class="bank-value bank-account" id="soloBankAccount">3333-39-3938286</strong><button type="button" class="bank-copy" id="soloBankCopyBtn">계좌번호 복사</button></div>
+            <div class="bank-row"><span class="bank-label">예금주</span><strong class="bank-value">조지영 (만수앤코)</strong></div>
+            <p class="bank-note">위 계좌로 <strong id="soloBankAmount2">4,900원</strong>을 입금한 뒤 입금자명과 플랜을 알려 주세요. 입금 확인 후 영업일 기준 1일 이내에 상세 리포트 열람 방법을 안내해 드립니다.</p>
+            <a class="bank-mail-btn" id="soloBankMailBtn" href="mailto:jjy880526@hanmail.net">입금 확인 문의 메일 보내기 · jjy880526@hanmail.net</a>
+          </div>
+          <p class="demo-notice" id="soloDemoNotice">결제 후 즉시 열람 · 실제 결제 연동 전 데모 모드에서는 버튼을 누르면 샘플로 열립니다</p>
         </div>
 
         <div id="paidContent" style="display:none;margin-top:16px;">
@@ -1395,7 +1507,7 @@ body {
           <textarea id="shareBox" class="share-box" readonly rows="5"></textarea>
         </div>
 
-        <p class="disclaimer">전통 명리학 기반 참고용 서비스입니다. 실제 상용 오픈 전 한국천문연구원 절기 시각 보정과 결제 PG 연동을 진행해 주세요.</p>
+        <p class="disclaimer">전통 명리학 기반 참고용 서비스입니다. 미래를 확정적으로 예측하지 않으며, 의료·법률·투자 조언이 아닙니다.</p>
       </div>
     </section>
   </main>
@@ -1509,7 +1621,20 @@ body {
     </section>
   </main>
 
-  <p class="disclaimer">전통 명리학 기반 참고용 서비스입니다. 실제 상용 오픈 전 한국천문연구원 절기 시각 보정과 결제 PG 연동을 진행해 주세요.</p>
+  <p class="disclaimer">전통 명리학 기반 참고용 서비스입니다. 미래를 확정적으로 예측하지 않으며, 의료·법률·투자 조언이 아닙니다.</p>
+
+  <footer class="biz-footer">
+    <div class="biz-links">
+      <a href="../terms.html">이용약관</a><span class="sep">·</span>
+      <a href="../privacy.html">개인정보처리방침</a><span class="sep">·</span>
+      <a href="../refund.html">환불·취소 정책</a><span class="sep">·</span>
+      <a href="../index.html">만수앤코 홈</a>
+    </div>
+    <p>상호: 만수앤코 · 대표: 조지영 · 사업자등록번호: 134-40-01424 (간이과세자)</p>
+    <p>사업장 소재지: 경기도 김포시 돌문로 63, 나동 2층 203호(사우동, 칠성아파트)</p>
+    <p>고객문의: <a href="mailto:jjy880526@hanmail.net">jjy880526@hanmail.net</a> · 통신판매업 신고번호: 신고 진행 중</p>
+    <p class="biz-copy">© 만수앤코 · 사주 콘텐츠는 재미·참고용이며 확정적 미래 예측이 아닙니다.</p>
+  </footer>
 </div>
 
 <div class="stamp-pop" id="toast" role="status" aria-live="polite"></div>
@@ -1521,21 +1646,46 @@ body {
 /* =========================================================================
  * 결제 설정 (PAYMENT_CONFIG)
  * -------------------------------------------------------------------------
- * 실제 유료 결제를 연결할 때는 이 상수와 아래 결제 링크만 채우면 됩니다.
  *   provider: 'demo' → 결제 연동 전 데모(버튼을 누르면 샘플로 바로 열람)
- *             'link' → 플랜별 link 주소를 토스페이먼츠·카카오페이 결제 링크로 사용
+ *             'bank' → 계좌이체(무통장 입금) 안내. 복사 버튼 + 입금 확인 문의 메일
+ *             'toss' → 토스페이먼츠 결제창(toss.clientKey 를 채운 뒤 사용)
+ *             'link' → 플랜별 link 주소를 토스페이먼츠 결제 링크로 사용
  *
+ *   ※ 지금은 provider: 'bank' 로 계좌이체 결제를 받습니다.
+ *     토스페이먼츠 전자계약·심사가 끝나 카드 결제를 열 때는
+ *     toss.clientKey 에 발급 키를 넣고 provider 를 'toss' 로 바꾸면 됩니다.
  *   ※ 일부 인앱 브라우저(웹뷰)에서는 파일에 적어 둔 <a href> 링크만 열립니다(스크립트로
  *     주소를 이동시키는 방식은 동작하지 않습니다). 그래서 provider 를 'link' 로
  *     바꾸면 결제 버튼 대신 결제 링크 <a> 버튼이 보이고, 그 href 는
  *     아래 plans[플랜코드].link 값이 그대로 들어갑니다.
- *     (index.html 안의 class="pay-link" <a> 태그 4개는 자리만 잡아 둔 것이라
- *      지우지 말고 그대로 두면 됩니다.)
+ *     (class="pay-link" <a> 태그 4개는 자리만 잡아 둔 것이라 지우지 말고 그대로 두면 됩니다.)
  * ========================================================================= */
 var PAYMENT_CONFIG = {
-  provider: 'demo',
-  modeNotice: '실제 결제 연동 전 데모 모드',
+  provider: 'bank',
+  modeNotice: '현재 계좌이체로 결제를 받고 있습니다 · 카드·간편결제(토스페이먼츠) 연동 준비 중',
   currency: 'KRW',
+  business: {
+    name: '만수앤코',
+    ceo: '조지영',
+    bizNo: '134-40-01424',
+    email: 'jjy880526@hanmail.net'
+  },
+  /* 계좌이체(무통장 입금) — 공개 승인된 사업자 통장 */
+  bankTransfer: {
+    enabled: true,
+    bank: '카카오뱅크',
+    account: '3333-39-3938286',
+    holder: '조지영',
+    holderLabel: '조지영 (만수앤코)',
+    inquireEmail: 'jjy880526@hanmail.net'
+  },
+  /* 토스페이먼츠 결제창 연동 자리 — 전자계약 후 발급되는 클라이언트 키를 넣어 주세요 */
+  toss: {
+    clientKey: '',
+    successUrl: 'https://mansuandco.github.io/cheongwol-saju/?payment=success',
+    failUrl: 'https://mansuandco.github.io/cheongwol-saju/?payment=fail',
+    sdkUrl: 'https://js.tosspayments.com/v2/standard'
+  },
   plans: {
     saju_year:     { name: '2027 신년 상세 풀이',   price: 4900, priceText: '4,900원', link: '' },
     saju_full:     { name: '평생 종합 리포트',     price: 9900, priceText: '9,900원', link: '' },
@@ -2424,13 +2574,112 @@ function cleanStrengthLabel(dmInfo) {
 function syncPaymentNotice() {
   var banner = document.getElementById('demoBanner');
   if (!banner) return;
+  if (PAYMENT_CONFIG.provider === 'toss' && PAYMENT_CONFIG.toss.clientKey) {
+    banner.hidden = true;
+    banner.textContent = '';
+    return;
+  }
   if (PAYMENT_CONFIG.provider === 'demo') {
     banner.hidden = false;
     banner.textContent = PAYMENT_CONFIG.modeNotice + ' · 결제 버튼을 누르면 샘플로 열람됩니다';
+  } else if (PAYMENT_CONFIG.provider === 'bank') {
+    banner.hidden = false;
+    banner.textContent = PAYMENT_CONFIG.modeNotice;
+  } else if (PAYMENT_CONFIG.provider === 'toss') {
+    banner.hidden = false;
+    banner.textContent = '토스페이먼츠 연동 준비 중입니다 · 계약 후 카드 결제가 열립니다';
   } else {
     banner.hidden = true;
     banner.textContent = '';
   }
+}
+
+function payButtonLabel(planCode) {
+  var cfg = PAYMENT_CONFIG.plans[planCode];
+  var priceText = cfg ? cfg.priceText : '';
+  if (PAYMENT_CONFIG.provider === 'toss') return priceText + ' 토스페이먼츠로 결제하기';
+  return priceText + ' 결제하고 즉시 열람';
+}
+
+function copyToClipboard(text, done) {
+  if (navigator.clipboard && navigator.clipboard.writeText) {
+    navigator.clipboard.writeText(text).then(done, function() { fallbackCopy(text, done); });
+  } else {
+    fallbackCopy(text, done);
+  }
+}
+
+function fallbackCopy(text, done) {
+  var ta = document.createElement('textarea');
+  ta.value = text;
+  ta.setAttribute('readonly', '');
+  ta.style.position = 'fixed';
+  ta.style.left = '-9999px';
+  document.body.appendChild(ta);
+  ta.select();
+  var ok = false;
+  try { ok = document.execCommand('copy'); } catch (e) { ok = false; }
+  document.body.removeChild(ta);
+  if (ok) done(); else toast('복사가 안 되면 계좌번호를 길게 눌러 복사해 주세요');
+}
+
+function syncBankBox(scope, planCode) {
+  var bt = PAYMENT_CONFIG.bankTransfer;
+  var cfg = PAYMENT_CONFIG.plans[planCode];
+  if (!bt || !cfg) return;
+  var pre = scope === 'solo' ? 'soloBank' : 'compatBank';
+  var acc = document.getElementById(pre + 'Account');
+  if (acc) acc.textContent = bt.account;
+  var amt = document.getElementById(pre + 'Amount');
+  if (amt) amt.textContent = cfg.priceText;
+  var amt2 = document.getElementById(pre + 'Amount2');
+  if (amt2) amt2.textContent = cfg.priceText;
+  var mail = document.getElementById(pre + 'MailBtn');
+  if (mail) {
+    var subject = '[만수앤코] 입금 확인 요청 - ' + cfg.name + ' (' + cfg.priceText + ')';
+    var body = '상품명: ' + cfg.name + '\n결제 금액: ' + cfg.priceText + '\n입금자명: \n입금 일시: \n\n입금 확인 후 상세 리포트 열람 방법을 안내해 주세요.';
+    mail.setAttribute('href', 'mailto:' + bt.inquireEmail + '?subject=' + encodeURIComponent(subject) + '&body=' + encodeURIComponent(body));
+    mail.textContent = '입금 확인 문의 메일 보내기 · ' + bt.inquireEmail;
+  }
+}
+
+function startTossPayment(scope, planCode) {
+  var toss = PAYMENT_CONFIG.toss;
+  var cfg = PAYMENT_CONFIG.plans[planCode];
+  if (!cfg) return;
+  if (!toss.clientKey) {
+    toast('토스페이먼츠 연동 준비 중입니다 · 계약 후 카드 결제가 열립니다');
+    return;
+  }
+  function request() {
+    try {
+      var payments = window.TossPayments(toss.clientKey);
+      var req = {
+        method: 'CARD',
+        amount: { currency: PAYMENT_CONFIG.currency, value: cfg.price },
+        orderId: 'MS-' + Date.now(),
+        orderName: cfg.name,
+        successUrl: toss.successUrl,
+        failUrl: toss.failUrl
+      };
+      if (PAYMENT_CONFIG.business && PAYMENT_CONFIG.business.email) {
+        req.customerEmail = PAYMENT_CONFIG.business.email;
+      }
+      /* ※ 결제 최종 승인(confirm)은 서버(백엔드)에서 처리해야 합니다. 정적 페이지만으로는
+         successUrl 도착 후 승인 확인 없이 열람 상태를 바꾸지 않습니다. */
+      payments.requestPayment(req).catch(function() {
+        toast('결제가 취소되었거나 진행되지 않았어요');
+      });
+    } catch (err) {
+      toast('토스페이먼츠 결제창을 열 수 없습니다');
+    }
+  }
+  if (window.TossPayments) { request(); return; }
+  var s = document.createElement('script');
+  s.src = toss.sdkUrl;
+  s.onload = request;
+  s.onerror = function() { toast('토스페이먼츠 결제창을 불러오지 못했습니다'); };
+  document.head.appendChild(s);
 }
 
 function openPaymentLink(url) {
@@ -2441,8 +2690,12 @@ function openPaymentLink(url) {
 
 function syncSoloPayControl() {
   var linkMode = PAYMENT_CONFIG.provider === 'link';
+  var bankMode = PAYMENT_CONFIG.provider === 'bank';
   var payBtn = document.getElementById('payBtn');
-  if (payBtn) payBtn.hidden = linkMode;
+  if (payBtn) {
+    payBtn.hidden = linkMode || bankMode;
+    payBtn.textContent = payButtonLabel(state.plan);
+  }
   document.querySelectorAll('#paywallSection .pay-link').forEach(function(a) {
     var code = a.dataset.plan;
     var cfg = PAYMENT_CONFIG.plans[code];
@@ -2450,12 +2703,35 @@ function syncSoloPayControl() {
     if (link) a.setAttribute('href', link); else a.setAttribute('href', '');
     a.hidden = !(linkMode && code === state.plan);
   });
+  var bankBox = document.getElementById('soloBankBox');
+  if (bankBox) bankBox.hidden = !bankMode;
+  var note = document.getElementById('soloDemoNotice');
+  if (note) {
+    if (PAYMENT_CONFIG.provider === 'demo') {
+      note.hidden = false;
+      note.textContent = '결제 후 즉시 열람 · 실제 결제 연동 전 데모 모드에서는 버튼을 누르면 샘플로 열립니다';
+    } else if (PAYMENT_CONFIG.provider === 'toss' && !PAYMENT_CONFIG.toss.clientKey) {
+      note.hidden = false;
+      note.textContent = '토스페이먼츠 연동 준비 중입니다 · 카드 결제는 계약·심사 완료 후 열립니다';
+    } else if (PAYMENT_CONFIG.provider === 'toss') {
+      note.hidden = false;
+      note.textContent = '결제 완료 후 상세 리포트가 즉시 열립니다';
+    } else {
+      note.hidden = true;
+      note.textContent = '';
+    }
+  }
+  syncBankBox('solo', state.plan);
 }
 
 function syncCompatPayControl() {
   var linkMode = PAYMENT_CONFIG.provider === 'link';
+  var bankMode = PAYMENT_CONFIG.provider === 'bank';
   var btn = document.getElementById('compatPayBtn');
-  if (btn) btn.hidden = linkMode;
+  if (btn) {
+    btn.hidden = linkMode || bankMode;
+    btn.textContent = payButtonLabel(state.compatPlan);
+  }
   document.querySelectorAll('#compatPaywall .pay-link').forEach(function(a) {
     var code = a.dataset.plan;
     var cfg = PAYMENT_CONFIG.plans[code];
@@ -2463,6 +2739,25 @@ function syncCompatPayControl() {
     if (link) a.setAttribute('href', link); else a.setAttribute('href', '');
     a.hidden = !(linkMode && code === state.compatPlan);
   });
+  var bankBox = document.getElementById('compatBankBox');
+  if (bankBox) bankBox.hidden = !bankMode;
+  var note = document.getElementById('compatDemoNotice');
+  if (note) {
+    if (PAYMENT_CONFIG.provider === 'demo') {
+      note.hidden = false;
+      note.textContent = '결제 후 즉시 열람 · 실제 결제 연동 전 데모 모드에서는 버튼을 누르면 샘플로 열립니다';
+    } else if (PAYMENT_CONFIG.provider === 'toss' && !PAYMENT_CONFIG.toss.clientKey) {
+      note.hidden = false;
+      note.textContent = '토스페이먼츠 연동 준비 중입니다 · 카드 결제는 계약·심사 완료 후 열립니다';
+    } else if (PAYMENT_CONFIG.provider === 'toss') {
+      note.hidden = false;
+      note.textContent = '결제 완료 후 상세 리포트가 즉시 열립니다';
+    } else {
+      note.hidden = true;
+      note.textContent = '';
+    }
+  }
+  syncBankBox('compat', state.compatPlan);
 }
 
 function toggleShare(boxId, text) {
@@ -2763,6 +3058,21 @@ function handlePayment(scope) {
   var planCode = scope === 'solo' ? state.plan : state.compatPlan;
   var cfg = PAYMENT_CONFIG.plans[planCode];
   if (!cfg) return;
+  if (PAYMENT_CONFIG.provider === 'bank') {
+    toast('아래 계좌번호로 입금 후 이메일로 알려 주세요');
+    return;
+  }
+  var consent = document.getElementById(scope === 'solo' ? 'payConsentSolo' : 'payConsentCompat');
+  if (consent && !consent.checked) {
+    var lab = consent.closest ? consent.closest('.pay-consent') : null;
+    if (lab) { lab.classList.remove('shake'); void lab.offsetWidth; lab.classList.add('shake'); }
+    toast('결제 전 안내(열람 후 청약철회 제한)에 동의해 주세요');
+    return;
+  }
+  if (PAYMENT_CONFIG.provider === 'toss') {
+    startTossPayment(scope, planCode);
+    return;
+  }
   if (PAYMENT_CONFIG.provider === 'link') {
     if (!cfg.link) {
       toast('결제 링크가 아직 연결되지 않았습니다 (' + cfg.name + ')');
@@ -3225,10 +3535,22 @@ function renderCompat() {
         <div class="plan-price">9,900원</div>
       </button>
 
+      <label class="pay-consent" for="payConsentCompat">
+        <input type="checkbox" id="payConsentCompat">
+        <span><strong>결제 전 안내</strong> · 결제(입금 확인) 후 디지털 콘텐츠(상세 리포트)가 제공되며, 열람을 시작하면 단순 변심에 의한 청약철회가 제한됩니다. 이 내용에 동의합니다. <a href="../terms.html" target="_blank" rel="noopener">이용약관</a> · <a href="../refund.html" target="_blank" rel="noopener">환불·취소 정책</a></span>
+      </label>
       <button type="button" class="pay-btn" id="compatPayBtn">3,900원 결제하고 즉시 열람</button>
       <a class="pay-btn pay-link" id="compatPayLinkSingle" data-plan="compat_single" href="" hidden>3,900원 결제하고 즉시 열람</a>
       <a class="pay-btn pay-link" id="compatPayLinkBundle" data-plan="compat_bundle" href="" hidden>9,900원 결제하고 즉시 열람</a>
-      <p class="demo-notice">결제 후 즉시 열람 · 실제 결제 연동 전 데모 모드에서는 버튼을 누르면 샘플로 열립니다</p>
+      <div class="bank-box" id="compatBankBox" hidden>
+        <div class="bank-title">계좌이체로 결제하기 <span class="bank-amount" id="compatBankAmount">3,900원</span></div>
+        <div class="bank-row"><span class="bank-label">은행</span><strong class="bank-value">카카오뱅크</strong></div>
+        <div class="bank-row"><span class="bank-label">계좌번호</span><strong class="bank-value bank-account" id="compatBankAccount">3333-39-3938286</strong><button type="button" class="bank-copy" id="compatBankCopyBtn">계좌번호 복사</button></div>
+        <div class="bank-row"><span class="bank-label">예금주</span><strong class="bank-value">조지영 (만수앤코)</strong></div>
+        <p class="bank-note">위 계좌로 <strong id="compatBankAmount2">3,900원</strong>을 입금한 뒤 입금자명과 플랜을 알려 주세요. 입금 확인 후 영업일 기준 1일 이내에 상세 리포트 열람 방법을 안내해 드립니다.</p>
+        <a class="bank-mail-btn" id="compatBankMailBtn" href="mailto:jjy880526@hanmail.net">입금 확인 문의 메일 보내기 · jjy880526@hanmail.net</a>
+      </div>
+      <p class="demo-notice" id="compatDemoNotice">결제 후 즉시 열람 · 실제 결제 연동 전 데모 모드에서는 버튼을 누르면 샘플로 열립니다</p>
     </div>
 
     <div id="compatPaid" style="display:none;margin-top:16px;"></div>
@@ -3247,7 +3569,6 @@ function renderCompat() {
       card.classList.add('selected');
       state.compatPlan = card.dataset.plan;
       state.compatPrice = card.dataset.price;
-      document.getElementById('compatPayBtn').textContent = state.compatPrice + ' 결제하고 즉시 열람';
       syncCompatPayControl();
     });
   });
@@ -3315,7 +3636,6 @@ document.querySelectorAll('#paywallSection .plan-card').forEach(function(card) {
     card.classList.add('selected');
     state.plan = card.dataset.plan;
     state.planPrice = card.dataset.price;
-    document.getElementById('payBtn').textContent = state.planPrice + ' 결제하고 즉시 열람';
     syncSoloPayControl();
   });
 });
@@ -3347,7 +3667,7 @@ document.getElementById('resetBtn').addEventListener('click', function() {
   document.querySelectorAll('#paywallSection .plan-card').forEach(function(c) {
     if (c.dataset.plan === 'saju_year') c.classList.add('selected'); else c.classList.remove('selected');
   });
-  document.getElementById('payBtn').textContent = '4,900원 결제하고 즉시 열람';
+  document.getElementById('payBtn').textContent = payButtonLabel('saju_year');
   syncSoloPayControl();
   document.getElementById('resultArea').style.display = 'none';
   document.getElementById('emptyState').style.display = 'block';
@@ -3368,6 +3688,42 @@ document.getElementById('cBF').addEventListener('click', function() {
 document.getElementById('cBM').addEventListener('click', function() {
   compatSex.B = 'M'; this.classList.add('active'); document.getElementById('cBF').classList.remove('active');
 });
+
+/* ---------- 계좌이체 복사 · 결제 전 안내 동의 확인 · 토스페이먼츠 복귀 안내 ---------- */
+function bindBankCopy(btnId, scope) {
+  var btn = document.getElementById(btnId);
+  if (!btn) return;
+  btn.addEventListener('click', function() {
+    var bt = PAYMENT_CONFIG.bankTransfer;
+    copyToClipboard(bt.account, function() {
+      toast('계좌번호가 복사됐어요 · ' + bt.account + ' (' + bt.bank + ', 예금주 ' + bt.holder + ')');
+    });
+  });
+}
+bindBankCopy('soloBankCopyBtn', 'solo');
+bindBankCopy('compatBankCopyBtn', 'compat');
+
+/* 계좌이체 문의 메일·결제 링크는 결제 전 안내 동의가 있어야 진행됩니다. */
+document.addEventListener('click', function(e) {
+  var target = e.target && e.target.closest ? e.target.closest('.bank-mail-btn, .pay-link') : null;
+  if (!target) return;
+  var inCompat = target.closest('#compatPaywall');
+  var consent = document.getElementById(inCompat ? 'payConsentCompat' : 'payConsentSolo');
+  if (consent && !consent.checked) {
+    e.preventDefault();
+    var lab = consent.closest ? consent.closest('.pay-consent') : null;
+    if (lab) { lab.classList.remove('shake'); void lab.offsetWidth; lab.classList.add('shake'); }
+    toast('결제 전 안내(열람 후 청약철회 제한)에 동의해 주세요');
+  }
+});
+
+(function checkTossReturn() {
+  try {
+    var q = new URLSearchParams(location.search);
+    if (q.get('payment') === 'success') toast('결제가 완료되었어요 · 승인 확인 후 상세 리포트 열람 방법을 안내드립니다');
+    else if (q.get('payment') === 'fail') toast('결제가 완료되지 않았어요');
+  } catch (e) {}
+})();
 
 syncPaymentNotice();
 syncSoloPayControl();

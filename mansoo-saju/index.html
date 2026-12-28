@@ -1420,6 +1420,109 @@ body {
   .dog-badge { width: 58px; height: 58px; flex-basis: 58px; }
   .mode-tab { font-size: 13.5px; min-height: 54px; }
 }
+
+/* ===== 결제 전 안내 · 계좌이체 · 토스페이먼츠 · 사업자 푸터 ===== */
+.pay-btn[hidden],
+.pay-link[hidden],
+.bank-box[hidden],
+.pay-consent[hidden] { display: none; }
+
+.pay-consent {
+  display: flex;
+  align-items: flex-start;
+  gap: 8px;
+  margin: 10px 0 8px;
+  font-size: 12px;
+  line-height: 1.55;
+  color: var(--ink-soft);
+  cursor: pointer;
+}
+.pay-consent input {
+  width: 18px;
+  height: 18px;
+  flex: 0 0 18px;
+  margin: 2px 0 0;
+  accent-color: var(--carrot);
+}
+.pay-consent a { color: var(--carrot-deep); font-weight: 700; text-decoration: underline; text-underline-offset: 2px; }
+.pay-consent.shake { animation: consent-shake 0.28s ease; }
+
+.bank-box {
+  margin-top: 10px;
+  padding: 14px;
+  border: 1.5px solid var(--carrot);
+  border-radius: 16px;
+  background: var(--bg-elev);
+  font-size: 13.5px;
+  line-height: 1.6;
+}
+.bank-title {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 8px;
+  font-weight: 800;
+  font-size: 15px;
+  margin-bottom: 8px;
+}
+.bank-amount { font-family: Jua, Hahmlet, sans-serif; color: var(--carrot-deep); font-size: 18px; white-space: nowrap; }
+.bank-row { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; padding: 5px 0; border-top: 1px dashed var(--line); }
+.bank-label { min-width: 54px; color: var(--ink-soft); font-size: 12px; font-weight: 700; }
+.bank-value { font-weight: 700; }
+.bank-account { font-variant-numeric: tabular-nums; letter-spacing: 0.02em; font-size: 15px; }
+.bank-copy {
+  margin-left: auto;
+  border: 1px solid var(--line);
+  border-radius: 99px;
+  background: var(--bg);
+  color: var(--ink);
+  font-family: inherit;
+  font-size: 12px;
+  font-weight: 700;
+  padding: 7px 11px;
+  cursor: pointer;
+}
+.bank-note { margin: 8px 0 10px; font-size: 12.5px; color: var(--ink-soft); }
+.bank-mail-btn {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 44px;
+  border-radius: 14px;
+  background: var(--ink);
+  color: var(--bg-elev);
+  font-weight: 700;
+  font-size: 13.5px;
+  text-align: center;
+  text-decoration: none;
+  padding: 8px 12px;
+  word-break: break-all;
+}
+
+.biz-footer {
+  margin-top: 26px;
+  padding: 16px 12px 2px;
+  border-top: 1px solid var(--line);
+  text-align: center;
+  font-size: 11.5px;
+  line-height: 1.75;
+  color: var(--ink-soft);
+  word-break: keep-all;
+}
+.biz-footer a { color: var(--ink-soft); text-decoration: underline; text-underline-offset: 2px; }
+.biz-footer .biz-links {
+  display: flex;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 4px 10px;
+  margin-bottom: 6px;
+  font-size: 12px;
+  font-weight: 700;
+}
+.biz-footer .biz-links a { text-decoration: none; }
+.biz-footer .biz-links .sep { opacity: 0.45; }
+.biz-footer p { margin: 2px 0; }
+.biz-footer .biz-copy { margin-top: 6px; font-size: 11px; opacity: 0.85; }
 </style>
 </head>
 <body>
@@ -1621,8 +1724,22 @@ body {
             <div class="lock-overlay">결제 후 상세 풀이가 바로 열립니다</div>
           </div>
 
+          <label class="pay-consent" for="payConsentHuman">
+            <input type="checkbox" id="payConsentHuman">
+            <span><strong>결제 전 안내</strong> · 결제(입금 확인) 후 디지털 콘텐츠(상세 리포트)가 제공되며, 열람을 시작하면 단순 변심에 의한 청약철회가 제한됩니다. 이 내용에 동의합니다. <a href="../terms.html" target="_blank" rel="noopener">이용약관</a> · <a href="../refund.html" target="_blank" rel="noopener">환불·취소 정책</a></span>
+          </label>
           <button type="button" class="pay-btn" id="hPayBtn">4,900원 결제하고 상세 풀이 보기</button>
-          <p class="demo-notice">※ 현재는 결제 연동 전 데모 버전입니다. 버튼을 누르면 샘플로 상세 풀이를 미리 체험할 수 있어요. (실제 카드결제는 토스페이먼츠/카카오페이 PG 연동 필요)</p>
+          <a class="pay-btn pay-link" id="hPayLinkYear" data-plan="year" href="" hidden>4,900원 결제하고 상세 풀이 보기</a>
+          <a class="pay-btn pay-link" id="hPayLinkFull" data-plan="full" href="" hidden>9,900원 결제하고 상세 풀이 보기</a>
+          <div class="bank-box" id="hBankBox" hidden>
+            <div class="bank-title">계좌이체로 결제하기 <span class="bank-amount" id="hBankAmount">4,900원</span></div>
+            <div class="bank-row"><span class="bank-label">은행</span><strong class="bank-value">카카오뱅크</strong></div>
+            <div class="bank-row"><span class="bank-label">계좌번호</span><strong class="bank-value bank-account" id="hBankAccount">3333-39-3938286</strong><button type="button" class="bank-copy" id="hBankCopyBtn">계좌번호 복사</button></div>
+            <div class="bank-row"><span class="bank-label">예금주</span><strong class="bank-value">조지영 (만수앤코)</strong></div>
+            <p class="bank-note">위 계좌로 <strong id="hBankAmount2">4,900원</strong>을 입금한 뒤 입금자명과 플랜을 알려 주세요. 입금 확인 후 영업일 기준 1일 이내에 상세 리포트 열람 방법을 안내해 드립니다.</p>
+            <a class="bank-mail-btn" id="hBankMailBtn" href="mailto:jjy880526@hanmail.net">입금 확인 문의 메일 보내기 · jjy880526@hanmail.net</a>
+          </div>
+          <p class="demo-notice" id="hDemoNotice">※ 현재는 결제 연동 준비 중(데모)입니다. 버튼을 누르면 샘플로 상세 풀이를 미리 체험할 수 있어요.</p>
         </div>
 
         <div id="hPaid" style="display:none;margin-top:16px;">
@@ -1649,12 +1766,25 @@ body {
           <textarea id="hShareBox" class="share-box" readonly rows="4"></textarea>
         </div>
 
-        <p class="disclaimer">만세력 기반 정통 명리 풀이 참고용 서비스입니다. 실제 상용 오픈 전 한국천문연구원 절기 시각 보정과 결제 PG 연동을 진행해 주세요.</p>
+        <p class="disclaimer">만세력 기반 정통 명리 풀이 참고용 서비스입니다. 미래를 확정적으로 예측하지 않으며, 의료·법률·투자 조언이 아닙니다.</p>
       </div>
     </section>
   </main>
 
   <p class="disclaimer">반려견 사주는 재미로 보는 사주예요.<br>건강·수명·질병 예언은 하지 않아요.<br><span class="disclaimer-sub">반려견 사주는 오행·십신 개념을 빌린 힐링 콘텐츠이고,<br>보호자 정통 사주는 만세력 기반 정통 명리 풀이예요.</span></p>
+
+  <footer class="biz-footer">
+    <div class="biz-links">
+      <a href="../terms.html">이용약관</a><span class="sep">·</span>
+      <a href="../privacy.html">개인정보처리방침</a><span class="sep">·</span>
+      <a href="../refund.html">환불·취소 정책</a><span class="sep">·</span>
+      <a href="../index.html">만수앤코 홈</a>
+    </div>
+    <p>상호: 만수앤코 · 대표: 조지영 · 사업자등록번호: 134-40-01424 (간이과세자)</p>
+    <p>사업장 소재지: 경기도 김포시 돌문로 63, 나동 2층 203호(사우동, 칠성아파트)</p>
+    <p>고객문의: <a href="mailto:jjy880526@hanmail.net">jjy880526@hanmail.net</a> · 통신판매업 신고번호: 신고 진행 중</p>
+    <p class="biz-copy">© 만수앤코 · 사주 콘텐츠는 재미·참고용이며 확정적 미래 예측이 아닙니다.</p>
+  </footer>
 </div>
 
 <footer class="submit-bar" aria-label="사주 보기 제출">
@@ -1676,6 +1806,49 @@ body {
 <script>
 /* ===================== 청월 사주첩 엔진 ===================== */
 'use strict';
+
+/* =========================================================================
+ * 결제 설정 (PAYMENT_CONFIG) — 만수야 내 팔자 좀
+ * -------------------------------------------------------------------------
+ *   provider: 'demo' → 결제 연동 전 데모(버튼을 누르면 샘플로 바로 열람)
+ *             'bank' → 계좌이체(무통장 입금) 안내. 복사 버튼 + 입금 확인 문의 메일
+ *             'toss' → 토스페이먼츠 결제창(toss.clientKey 를 채운 뒤 사용)
+ *             'link' → 플랜별 link 주소를 토스페이먼츠 결제 링크로 사용
+ *
+ *   ※ 지금은 provider: 'bank' 로 계좌이체 결제를 받습니다.
+ *     토스페이먼츠 전자계약·심사 후 toss.clientKey 키를 넣고
+ *     provider 를 'toss' 로 바꾸면 카드 결제창이 연결됩니다.
+ * ========================================================================= */
+var PAYMENT_CONFIG = {
+  provider: 'bank',
+  currency: 'KRW',
+  business: {
+    name: '만수앤코',
+    ceo: '조지영',
+    bizNo: '134-40-01424',
+    email: 'jjy880526@hanmail.net'
+  },
+  /* 계좌이체(무통장 입금) — 공개 승인된 사업자 통장 */
+  bankTransfer: {
+    enabled: true,
+    bank: '카카오뱅크',
+    account: '3333-39-3938286',
+    holder: '조지영',
+    holderLabel: '조지영 (만수앤코)',
+    inquireEmail: 'jjy880526@hanmail.net'
+  },
+  /* 토스페이먼츠 결제창 연동 자리 — 전자계약 후 발급되는 클라이언트 키를 넣어 주세요 */
+  toss: {
+    clientKey: '',
+    successUrl: 'https://mansuandco.github.io/mansoo-saju/?payment=success',
+    failUrl: 'https://mansuandco.github.io/mansoo-saju/?payment=fail',
+    sdkUrl: 'https://js.tosspayments.com/v2/standard'
+  },
+  plans: {
+    year: { name: '보호자 정통 사주 · 2027 정미년 신년 상세풀이', price: 4900, priceText: '4,900원', link: '' },
+    full: { name: '보호자 정통 사주 · 평생 사주 + 2027 종합 리포트', price: 9900, priceText: '9,900원', link: '' }
+  }
+};
 
 var STEMS_KR = ['갑','을','병','정','무','기','경','신','임','계'];
 var STEMS_HJ = ['甲','乙','丙','丁','戊','己','庚','辛','壬','癸'];
@@ -2513,6 +2686,155 @@ function toast(msg) {
   window.__toastTimer = setTimeout(function() { t.classList.remove('show'); }, 2200);
 }
 
+/* ---------- 결제 UI (계좌이체 · 토스페이먼츠 · 데모) ---------- */
+function humanPayButtonLabel() {
+  if (PAYMENT_CONFIG.provider === 'toss') return hState.price + ' 토스페이먼츠로 결제하기';
+  return hState.price + ' 결제하고 상세 풀이 보기';
+}
+
+function fallbackCopy(text, done) {
+  var ta = document.createElement('textarea');
+  ta.value = text;
+  ta.setAttribute('readonly', '');
+  ta.style.position = 'fixed';
+  ta.style.left = '-9999px';
+  document.body.appendChild(ta);
+  ta.select();
+  var ok = false;
+  try { ok = document.execCommand('copy'); } catch (e) { ok = false; }
+  document.body.removeChild(ta);
+  if (ok) done(); else toast('복사가 안 되면 계좌번호를 길게 눌러 복사해 주세요');
+}
+
+function copyToClipboard(text, done) {
+  if (navigator.clipboard && navigator.clipboard.writeText) {
+    navigator.clipboard.writeText(text).then(done, function() { fallbackCopy(text, done); });
+  } else {
+    fallbackCopy(text, done);
+  }
+}
+
+function syncHumanBankBox() {
+  var bt = PAYMENT_CONFIG.bankTransfer;
+  var cfg = PAYMENT_CONFIG.plans[hState.plan];
+  if (!bt || !cfg) return;
+  var acc = document.getElementById('hBankAccount');
+  if (acc) acc.textContent = bt.account;
+  var amt = document.getElementById('hBankAmount');
+  if (amt) amt.textContent = cfg.priceText;
+  var amt2 = document.getElementById('hBankAmount2');
+  if (amt2) amt2.textContent = cfg.priceText;
+  var mail = document.getElementById('hBankMailBtn');
+  if (mail) {
+    var subject = '[만수앤코] 입금 확인 요청 - ' + cfg.name + ' (' + cfg.priceText + ')';
+    var body = '상품명: ' + cfg.name + '\n결제 금액: ' + cfg.priceText + '\n입금자명: \n입금 일시: \n\n입금 확인 후 상세 리포트 열람 방법을 안내해 주세요.';
+    mail.setAttribute('href', 'mailto:' + bt.inquireEmail + '?subject=' + encodeURIComponent(subject) + '&body=' + encodeURIComponent(body));
+    mail.textContent = '입금 확인 문의 메일 보내기 · ' + bt.inquireEmail;
+  }
+}
+
+function syncHumanPayControl() {
+  var linkMode = PAYMENT_CONFIG.provider === 'link';
+  var bankMode = PAYMENT_CONFIG.provider === 'bank';
+  var btn = document.getElementById('hPayBtn');
+  if (btn) {
+    btn.hidden = linkMode || bankMode;
+    btn.textContent = humanPayButtonLabel();
+  }
+  document.querySelectorAll('#hPaywall .pay-link').forEach(function(a) {
+    var code = a.dataset.plan;
+    var cfg = PAYMENT_CONFIG.plans[code];
+    var link = cfg ? cfg.link : '';
+    if (link) a.setAttribute('href', link); else a.setAttribute('href', '');
+    a.hidden = !(linkMode && code === hState.plan);
+  });
+  var box = document.getElementById('hBankBox');
+  if (box) box.hidden = !bankMode;
+  var note = document.getElementById('hDemoNotice');
+  if (note) {
+    if (PAYMENT_CONFIG.provider === 'demo') {
+      note.hidden = false;
+      note.textContent = '※ 현재는 결제 연동 준비 중(데모)입니다. 버튼을 누르면 샘플로 상세 풀이를 미리 체험할 수 있어요.';
+    } else if (PAYMENT_CONFIG.provider === 'toss' && !PAYMENT_CONFIG.toss.clientKey) {
+      note.hidden = false;
+      note.textContent = '토스페이먼츠 연동 준비 중입니다 · 카드 결제는 계약·심사 완료 후 열립니다';
+    } else if (PAYMENT_CONFIG.provider === 'toss') {
+      note.hidden = false;
+      note.textContent = '결제 완료 후 상세 리포트가 즉시 열립니다';
+    } else {
+      note.hidden = true;
+      note.textContent = '';
+    }
+  }
+  syncHumanBankBox();
+}
+
+function startTossPaymentHuman() {
+  var toss = PAYMENT_CONFIG.toss;
+  var cfg = PAYMENT_CONFIG.plans[hState.plan];
+  if (!cfg) return;
+  if (!toss.clientKey) {
+    toast('토스페이먼츠 연동 준비 중입니다 · 계약 후 카드 결제가 열립니다');
+    return;
+  }
+  function request() {
+    try {
+      var payments = window.TossPayments(toss.clientKey);
+      var req = {
+        method: 'CARD',
+        amount: { currency: PAYMENT_CONFIG.currency, value: cfg.price },
+        orderId: 'MS-' + Date.now(),
+        orderName: cfg.name,
+        successUrl: toss.successUrl,
+        failUrl: toss.failUrl
+      };
+      if (PAYMENT_CONFIG.business && PAYMENT_CONFIG.business.email) {
+        req.customerEmail = PAYMENT_CONFIG.business.email;
+      }
+      /* ※ 결제 최종 승인(confirm)은 서버(백엔드)에서 처리해야 합니다. 정적 페이지만으로는
+         successUrl 도착 후 승인 확인 없이 열람 상태를 바꾸지 않습니다. */
+      payments.requestPayment(req).catch(function() {
+        toast('결제가 취소되었거나 진행되지 않았어요');
+      });
+    } catch (err) {
+      toast('토스페이먼츠 결제창을 열 수 없습니다');
+    }
+  }
+  if (window.TossPayments) { request(); return; }
+  var s = document.createElement('script');
+  s.src = toss.sdkUrl;
+  s.onload = request;
+  s.onerror = function() { toast('토스페이먼츠 결제창을 불러오지 못했습니다'); };
+  document.head.appendChild(s);
+}
+
+function unlockHumanDemo() {
+  document.getElementById('hPaywall').style.display = 'none';
+  document.getElementById('hPaid').style.display = 'block';
+  var isDemo = PAYMENT_CONFIG.provider === 'demo';
+  document.getElementById('hUnlocked').textContent =
+    (isDemo ? '데모 열람' : '열람 중') + (hState.plan === 'full' ? ' · 종합 9,900원' : ' · 신년 4,900원');
+  hRenderPaidTab();
+  toast(isDemo ? '데모 버전이라 바로 열람됐어요' : '결제 완료 · 상세 풀이가 열렸어요');
+}
+
+function handleHumanPayment() {
+  if (PAYMENT_CONFIG.provider === 'bank') {
+    toast('아래 계좌번호로 입금 후 이메일로 알려 주세요');
+    return;
+  }
+  var consent = document.getElementById('payConsentHuman');
+  if (consent && !consent.checked) {
+    var lab = consent.closest ? consent.closest('.pay-consent') : null;
+    if (lab) { lab.classList.remove('shake'); void lab.offsetWidth; lab.classList.add('shake'); }
+    toast('결제 전 안내(열람 후 청약철회 제한)에 동의해 주세요');
+    return;
+  }
+  if (PAYMENT_CONFIG.provider === 'toss') { startTossPaymentHuman(); return; }
+  if (PAYMENT_CONFIG.provider === 'link') { toast('결제 링크 버튼을 눌러 주세요'); return; }
+  unlockHumanDemo();
+}
+
 function flowHtml(label, val) {
   var cls = val >= 75 ? 'hi' : (val <= 45 ? 'lo' : '');
   return `<div class="flow-item"><span>${label}</span><div class="flow-track"><div class="flow-fill ${cls}" style="width:${val}%"></div></div><span style="text-align:right;">${val}</span></div>`;
@@ -2937,17 +3259,10 @@ hPlanCards.forEach(function(card) {
     card.classList.add('selected');
     hState.plan = card.dataset.plan;
     hState.price = card.dataset.price;
-    document.getElementById('hPayBtn').textContent = hState.price + ' 결제하고 상세 풀이 보기';
+    syncHumanPayControl();
   });
 });
-document.getElementById('hPayBtn').addEventListener('click', function() {
-  document.getElementById('hPaywall').style.display = 'none';
-  document.getElementById('hPaid').style.display = 'block';
-  document.getElementById('hUnlocked').textContent =
-    hState.plan === 'full' ? '데모 열람 · 종합 9,900원' : '데모 열람 · 신년 4,900원';
-  hRenderPaidTab();
-  toast('데모 버전이라 바로 열람됐어요');
-});
+document.getElementById('hPayBtn').addEventListener('click', function() { handleHumanPayment(); });
 var hTabs = document.querySelectorAll('#hPaid .tab-btn');
 hTabs.forEach(function(btn) {
   btn.addEventListener('click', function() {
@@ -2969,6 +3284,12 @@ document.getElementById('hResetBtn').addEventListener('click', function() {
   document.getElementById('hHour').value = '-1';
   document.getElementById('hResult').style.display = 'none';
   document.getElementById('hEmpty').style.display = 'block';
+  hState.plan = 'year';
+  hState.price = '4,900원';
+  hPlanCards.forEach(function(c) {
+    if (c.dataset.plan === 'year') c.classList.add('selected'); else c.classList.remove('selected');
+  });
+  syncHumanPayControl();
   toast('새 입력으로 초기화했어요');
 });
 
@@ -3008,6 +3329,36 @@ function resetDogChipButtons() {
     b.setAttribute('aria-pressed', 'false');
   });
 }
+
+/* ---------- 계좌이체 복사 · 결제 전 안내 동의 확인 · 토스페이먼츠 복귀 안내 ---------- */
+(function initPaymentUI() {
+  var copyBtn = document.getElementById('hBankCopyBtn');
+  if (copyBtn) {
+    copyBtn.addEventListener('click', function() {
+      var bt = PAYMENT_CONFIG.bankTransfer;
+      copyToClipboard(bt.account, function() {
+        toast('계좌번호가 복사됐어요 · ' + bt.account + ' (' + bt.bank + ', 예금주 ' + bt.holder + ')');
+      });
+    });
+  }
+  document.addEventListener('click', function(e) {
+    var target = e.target && e.target.closest ? e.target.closest('.bank-mail-btn, .pay-link') : null;
+    if (!target) return;
+    var consent = document.getElementById('payConsentHuman');
+    if (consent && !consent.checked) {
+      e.preventDefault();
+      var lab = consent.closest ? consent.closest('.pay-consent') : null;
+      if (lab) { lab.classList.remove('shake'); void lab.offsetWidth; lab.classList.add('shake'); }
+      toast('결제 전 안내(열람 후 청약철회 제한)에 동의해 주세요');
+    }
+  });
+  try {
+    var q = new URLSearchParams(location.search);
+    if (q.get('payment') === 'success') toast('결제가 완료되었어요 · 승인 확인 후 상세 리포트 열람 방법을 안내드립니다');
+    else if (q.get('payment') === 'fail') toast('결제가 완료되지 않았어요');
+  } catch (e) {}
+  syncHumanPayControl();
+})();
 
 </script>
 </body>
