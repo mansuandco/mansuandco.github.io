@@ -1,0 +1,683 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<title>2027 만수 탁상 달력 · 만수앤코</title>
+<meta name="description" content="11살 셸티 만수의 12개월을 한 장씩 담은 2027 만수 탁상 달력. 14×14cm · 2027년 1~12월 · 한정 20부 제작. 1개 15,900원 / 2개 29,000원 (배송비 포함) · 입금 확인 후 1월 초 순차 발송 예정.">
+<meta name="theme-color" content="#FFF3DF">
+<meta name="color-scheme" content="light">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="만수앤코">
+<meta property="og:locale" content="ko_KR">
+<meta property="og:title" content="2027 만수 탁상 달력 · 한정 20부">
+<meta property="og:description" content="11살 셸티 만수의 12개월을 담은 14×14cm 탁상 달력. 1개 15,900원 / 2개 29,000원 (배송비 포함). 한정 20부 제작 · 입금 확인 후 1월 초 순차 발송 예정.">
+<meta property="og:url" content="https://mansuandco.github.io/mansoo-calendar/">
+<meta property="og:image" content="https://mansuandco.github.io/mansoo-calendar/og-mansoo-calendar.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="2027 만수 탁상 달력 — 만수와 함께하는 365일">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="2027 만수 탁상 달력 · 한정 20부">
+<meta name="twitter:description" content="14×14cm · 2027년 1~12월 · 1개 15,900원 / 2개 29,000원 (배송비 포함)">
+<meta name="twitter:image" content="https://mansuandco.github.io/mansoo-calendar/og-mansoo-calendar.png">
+<link rel="canonical" href="https://mansuandco.github.io/mansoo-calendar/">
+<link rel="icon" type="image/svg+xml" href="./favicon.svg">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/pretendard@1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Jua&display=swap">
+<style>
+:root {
+  --bg: #FFF7EC;
+  --card: #FFFFFF;
+  --card-warm: #FFFDF8;
+  --ink: #3A2A1C;
+  --soft: #75604E;
+  --line: #EED9BE;
+  --accent: #B84A0C;
+  --accent-dark: #9C3B06;
+  --accent-soft: #FFE7C8;
+  --accent-tint: #FFF1E1;
+  --yellow: #FFE9B0;
+  --yellow-ink: #6B4000;
+  --green-soft: #E8F3E6;
+  --shadow: 0 10px 26px rgba(120, 80, 40, 0.10);
+  --shadow-sm: 0 4px 14px rgba(120, 80, 40, 0.08);
+}
+
+* { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+html, body { margin: 0; padding: 0; }
+html { scroll-behavior: smooth; }
+body {
+  font-family: 'Pretendard Variable', Pretendard, -apple-system, BlinkMacSystemFont, 'Apple SD Gothic Neo', 'Noto Sans KR', sans-serif;
+  font-size: 16px;
+  line-height: 1.6;
+  color: var(--ink);
+  background: radial-gradient(120% 55% at 50% -5%, #FFF1DC 0%, var(--bg) 58%) fixed, var(--bg);
+  -webkit-font-smoothing: antialiased;
+  word-break: keep-all;
+  overflow-wrap: break-word;
+  padding-bottom: calc(96px + env(safe-area-inset-bottom));
+}
+
+h1, h2, h3 { font-family: Jua, 'Pretendard Variable', Pretendard, sans-serif; font-weight: 400; letter-spacing: -0.01em; line-height: 1.25; margin: 0; }
+
+.wrap { max-width: 480px; margin: 0 auto; padding: 0 16px; padding-top: env(safe-area-inset-top); }
+
+/* 상단 바 */
+.top { display: flex; align-items: center; justify-content: space-between; gap: 10px; padding: 16px 0 6px; }
+.brand { display: flex; align-items: center; gap: 9px; }
+.avatar { width: 40px; height: 40px; border-radius: 50%; object-fit: cover; border: 2px solid #FFF; box-shadow: 0 2px 8px rgba(120, 80, 40, 0.18); display: block; }
+.brand-text { display: flex; flex-direction: column; line-height: 1.25; }
+.brand-text strong { font-size: 15px; font-weight: 800; letter-spacing: -0.01em; }
+.brand-text span { font-size: 11.5px; color: var(--soft); font-weight: 600; }
+.limit-badge { font-family: Jua, sans-serif; font-size: 14px; color: var(--yellow-ink); background: var(--yellow); border: 1.5px solid #F1CC6B; border-radius: 999px; padding: 5px 12px; line-height: 1.2; white-space: nowrap; }
+
+/* 히어로 */
+.hero { padding-top: 6px; }
+.eyebrow { margin: 8px 0 4px; font-size: 14px; font-weight: 700; color: var(--accent); }
+.hero h1 { font-size: clamp(34px, 9.6vw, 42px); color: var(--ink); }
+.lead { margin: 10px 0 0; font-size: 16px; color: var(--soft); font-weight: 500; line-height: 1.55; }
+.lead strong { color: var(--ink); font-weight: 800; }
+.hero-photo { position: relative; margin: 16px 0 0; border-radius: 28px; background: #FFF; padding: 8px; box-shadow: var(--shadow); border: 1.5px solid var(--line); }
+.hero-photo img { display: block; width: 100%; height: auto; aspect-ratio: 1 / 1; object-fit: cover; border-radius: 21px; }
+.photo-flag { position: absolute; top: 18px; left: 18px; background: rgba(58, 42, 28, 0.72); color: #FFF8EC; font-size: 11.5px; font-weight: 700; padding: 4px 10px; border-radius: 999px; letter-spacing: 0.01em; }
+.photo-note { margin: 8px 2px 0; font-size: 12px; color: var(--soft); text-align: center; }
+
+.price-pair { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-top: 16px; }
+.price-chip { background: #FFF; border: 1.5px solid var(--line); border-radius: 20px; padding: 12px 14px; display: flex; flex-direction: column; gap: 2px; box-shadow: var(--shadow-sm); }
+.price-chip span { font-size: 13px; font-weight: 700; color: var(--soft); }
+.price-chip strong { font-family: Jua, sans-serif; font-weight: 400; font-size: 27px; color: var(--ink); line-height: 1.15; letter-spacing: -0.01em; }
+.price-chip strong em { font-style: normal; font-size: 18px; margin-left: 2px; }
+.price-chip.is-best { background: var(--accent-tint); border-color: #F3C79B; }
+.price-chip.is-best strong { color: var(--accent); }
+.price-sub { margin: 8px 2px 0; font-size: 12.5px; color: var(--soft); text-align: center; }
+.price-sub a { color: var(--accent); font-weight: 700; }
+
+/* 버튼 */
+.btn { display: inline-flex; align-items: center; justify-content: center; gap: 6px; min-height: 54px; padding: 12px 18px; border-radius: 18px; font-family: inherit; font-size: 16.5px; font-weight: 800; letter-spacing: -0.01em; text-decoration: none; cursor: pointer; border: 0; line-height: 1.3; text-align: center; transition: transform 0.08s ease, background 0.15s ease, box-shadow 0.15s ease; }
+.btn:active { transform: scale(0.985); }
+.btn.primary { background: var(--accent); color: #FFF; box-shadow: 0 6px 16px rgba(184, 74, 12, 0.25); }
+.btn.primary:hover { background: var(--accent-dark); }
+.btn.soft { background: var(--accent-soft); color: var(--accent); border: 1.5px solid #F1C79A; }
+.btn.ghost { background: #FFF; color: var(--ink); border: 1.5px solid var(--line); }
+.btn:disabled { background: #EDE2D3; color: #8D7B6A; box-shadow: none; cursor: not-allowed; border-color: #E5D5C0; }
+.btn.copied { background: #3F7A46 !important; color: #FFF !important; border-color: #3F7A46 !important; }
+a:focus-visible, button:focus-visible, input:focus-visible, textarea:focus-visible, summary:focus-visible { outline: 3px solid #F2A65A; outline-offset: 2px; }
+.hero-actions { display: grid; grid-template-columns: 1.3fr 1fr; gap: 10px; margin-top: 14px; }
+
+.facts { list-style: none; margin: 16px 0 0; padding: 0; background: var(--card-warm); border: 1.5px solid var(--line); border-radius: 22px; overflow: hidden; }
+.facts li { display: flex; gap: 10px; align-items: center; padding: 12px 14px; }
+.facts li + li { border-top: 1px dashed var(--line); }
+.facts .fi { font-size: 19px; line-height: 1; flex: none; width: 26px; text-align: center; }
+.facts strong { display: block; font-size: 14.5px; font-weight: 800; line-height: 1.4; }
+.facts .sub { display: block; font-size: 12.5px; color: var(--soft); line-height: 1.4; }
+
+/* 섹션 공통 */
+.section { margin-top: 28px; }
+.section h2 { font-size: 23px; display: flex; align-items: center; gap: 8px; color: var(--ink); }
+.section h2 .he { font-size: 21px; line-height: 1; }
+.section-lead { margin: 6px 0 12px; font-size: 13.5px; color: var(--soft); font-weight: 600; }
+.tiny-note { margin: 10px 2px 0; font-size: 12px; color: var(--soft); text-align: center; }
+
+/* 미리보기 */
+.gallery { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-top: 12px; }
+.gallery figure { margin: 0; background: #FFF; border: 1.5px solid var(--line); border-radius: 20px; overflow: hidden; box-shadow: var(--shadow-sm); }
+.gallery img { display: block; width: 100%; height: auto; aspect-ratio: 1 / 1; object-fit: cover; }
+.gallery figcaption { padding: 9px 10px; font-size: 13px; font-weight: 700; text-align: center; color: var(--ink); }
+
+/* 가격 카드 */
+.price-cards { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-top: 14px; }
+.price-card { position: relative; background: #FFF; border: 1.5px solid var(--line); border-radius: 22px; padding: 18px 12px 14px; text-align: center; box-shadow: var(--shadow-sm); display: flex; flex-direction: column; gap: 2px; align-items: center; }
+.price-card.best { background: var(--accent-tint); border-color: #F0BF8B; }
+.pc-label { font-size: 14px; font-weight: 800; color: var(--soft); }
+.pc-price { font-family: Jua, sans-serif; font-weight: 400; font-size: 30px; line-height: 1.15; color: var(--ink); }
+.price-card.best .pc-price { color: var(--accent); }
+.pc-price em { font-style: normal; font-size: 18px; margin-left: 2px; }
+.pc-note { font-size: 12px; color: var(--soft); font-weight: 600; }
+.pc-badge { position: absolute; top: -11px; left: 50%; transform: translateX(-50%); background: var(--accent); color: #FFF; font-size: 11.5px; font-weight: 800; padding: 3px 10px; border-radius: 999px; white-space: nowrap; }
+.price-more { margin: 10px 2px 0; font-size: 13px; color: var(--soft); text-align: center; }
+.price-more a { color: var(--accent); font-weight: 700; word-break: break-all; }
+
+/* 계좌 카드 */
+.bank-card { margin-top: 12px; background: linear-gradient(160deg, #FFF3D9 0%, #FFE9C6 100%); border: 1.5px solid #F0C68C; border-radius: 24px; padding: 18px 16px 16px; box-shadow: var(--shadow); text-align: center; }
+.bank-top { display: flex; align-items: center; justify-content: center; gap: 8px; flex-wrap: wrap; }
+.bank-name { background: #FEE500; color: #3C1E1E; font-weight: 800; font-size: 13px; padding: 4px 10px; border-radius: 999px; }
+.bank-holder { font-size: 13px; font-weight: 700; color: var(--ink); }
+.bank-num { font-size: clamp(27px, 8.6vw, 34px); font-weight: 800; letter-spacing: 0.01em; margin: 10px 0 12px; color: var(--ink); font-variant-numeric: tabular-nums; -webkit-user-select: all; user-select: all; }
+.bank-card .btn { width: 100%; }
+.bank-note { margin: 10px 0 0; font-size: 12px; color: var(--soft); text-align: center; }
+
+/* 주문 방법 */
+.steps { list-style: none; margin: 12px 0 0; padding: 0; display: flex; flex-direction: column; gap: 8px; }
+.steps li { display: flex; gap: 12px; align-items: flex-start; background: var(--card-warm); border: 1.5px solid var(--line); border-radius: 18px; padding: 12px 14px; }
+.step-n { flex: none; width: 28px; height: 28px; border-radius: 50%; background: var(--accent); color: #FFF; font-weight: 800; font-size: 14px; display: inline-flex; align-items: center; justify-content: center; margin-top: 1px; }
+.steps strong { display: block; font-size: 14.5px; font-weight: 800; line-height: 1.4; }
+.steps .d { display: block; font-size: 12.5px; color: var(--soft); line-height: 1.45; }
+
+/* 주문서 */
+.order { margin-top: 30px; }
+.order-done { margin: 12px 0 0; padding: 16px; border-radius: 22px; background: var(--green-soft); border: 1.5px solid #B9D8B5; text-align: center; }
+.order-done[hidden] { display: none; }
+.done-title { font-family: Jua, sans-serif; font-size: 22px; margin: 0 0 6px; color: #275A2E; }
+.order-done p { margin: 4px 0; font-size: 14px; color: #2E4B31; }
+.done-bank { font-size: 15px !important; color: #1F3D22 !important; }
+.order-done .btn { margin-top: 10px; width: 100%; }
+.done-note { font-size: 12px !important; color: #42634A !important; margin-top: 10px !important; }
+.done-note a { color: #275A2E; font-weight: 800; }
+
+.order-form { margin-top: 12px; background: #FFF; border: 1.5px solid var(--line); border-radius: 26px; padding: 16px 14px 18px; box-shadow: var(--shadow); display: flex; flex-direction: column; gap: 14px; }
+.field { display: flex; flex-direction: column; gap: 6px; margin: 0; padding: 0; border: 0; min-width: 0; }
+.field label, .field legend { padding: 0; font-size: 14.5px; font-weight: 800; color: var(--ink); }
+.req { font-size: 11.5px; font-weight: 800; color: var(--accent); background: var(--accent-soft); padding: 1px 6px; border-radius: 6px; margin-left: 4px; }
+.opt { font-size: 11.5px; font-weight: 700; color: var(--soft); background: #F5EDE1; padding: 1px 6px; border-radius: 6px; margin-left: 4px; }
+.field input[type="text"], .field input[type="tel"], .field textarea { width: 100%; font-family: inherit; font-size: 16px; color: var(--ink); background: #FFFAF3; border: 1.5px solid var(--line); border-radius: 14px; padding: 12px 13px; line-height: 1.5; -webkit-appearance: none; appearance: none; }
+.field textarea { resize: vertical; min-height: 76px; }
+.field input::placeholder, .field textarea::placeholder { color: #A89783; }
+.field input:focus, .field textarea:focus { outline: none; border-color: #E39B55; background: #FFF; box-shadow: 0 0 0 3px rgba(227, 155, 85, 0.25); }
+.help { margin: 0; font-size: 12px; color: var(--soft); }
+
+.qty-options { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-top: 2px; }
+.qty-option { position: relative; cursor: pointer; }
+.qty-option input { position: absolute; opacity: 0; width: 1px; height: 1px; margin: 0; }
+.qty-card { position: relative; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 2px; padding: 14px 8px 12px; border-radius: 18px; border: 2px solid var(--line); background: #FFFAF3; text-align: center; min-height: 106px; transition: border-color 0.12s, background 0.12s, box-shadow 0.12s; }
+.qty-title { font-size: 13px; font-weight: 800; color: var(--soft); }
+.qty-price { font-family: Jua, sans-serif; font-size: 23px; color: var(--ink); line-height: 1.2; }
+.qty-note { font-size: 11.5px; color: var(--soft); font-weight: 600; line-height: 1.35; }
+.qty-option input:checked + .qty-card { border-color: var(--accent); background: var(--accent-tint); box-shadow: 0 0 0 3px rgba(184, 74, 12, 0.12); }
+.qty-option input:checked + .qty-card .qty-title, .qty-option input:checked + .qty-card .qty-price { color: var(--accent); }
+.qty-option input:focus-visible + .qty-card { outline: 3px solid #F2A65A; outline-offset: 2px; }
+.qty-option input:checked + .qty-card::after { content: "✓"; position: absolute; top: 8px; right: 8px; width: 20px; height: 20px; border-radius: 50%; background: var(--accent); color: #FFF; font-size: 12px; font-weight: 800; display: flex; align-items: center; justify-content: center; }
+
+.amount-bar { display: flex; align-items: center; justify-content: space-between; gap: 10px; background: var(--accent-tint); border: 1.5px solid #F3C79B; border-radius: 16px; padding: 12px 14px; }
+.amount-bar span { font-size: 13.5px; font-weight: 800; color: var(--accent); }
+.amount-bar strong { font-family: Jua, sans-serif; font-weight: 400; font-size: 26px; color: var(--accent); line-height: 1.1; }
+
+.consent-box { background: #FFFAF3; border: 1.5px solid var(--line); border-radius: 18px; padding: 12px 13px; }
+.consent-head { display: flex; gap: 10px; align-items: flex-start; cursor: pointer; font-size: 14px; line-height: 1.45; }
+.consent-head input { flex: none; width: 22px; height: 22px; margin: 0; accent-color: var(--accent); cursor: pointer; }
+.consent-head strong { font-weight: 800; font-size: 14px; color: var(--ink); }
+.consent-detail { list-style: none; margin: 8px 0 0 32px; padding: 0; display: flex; flex-direction: column; gap: 3px; font-size: 12px; color: var(--soft); line-height: 1.5; }
+.consent-detail li { position: relative; padding-left: 8px; }
+.consent-detail li::before { content: "·"; position: absolute; left: 0; font-weight: 800; }
+.consent-detail a { color: var(--accent); font-weight: 700; text-decoration: underline; text-underline-offset: 2px; }
+
+.lock-hint { margin: -2px 0 0; font-size: 12.5px; color: var(--soft); text-align: center; font-weight: 600; }
+.lock-hint.hide { display: none; }
+.submit-btn { width: 100%; min-height: 58px; font-size: 17.5px; }
+.alt-actions { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+.alt-actions .btn { min-height: 48px; font-size: 14px; padding: 10px 8px; border-radius: 14px; }
+.form-note { margin: 0; font-size: 12px; color: var(--soft); line-height: 1.55; text-align: center; }
+.form-note strong { color: var(--ink); font-weight: 800; }
+
+/* FAQ */
+.faq { display: flex; flex-direction: column; gap: 8px; margin-top: 12px; }
+.faq details { background: var(--card-warm); border: 1.5px solid var(--line); border-radius: 18px; padding: 0 14px; }
+.faq summary { list-style: none; cursor: pointer; padding: 13px 24px 13px 0; font-size: 14.5px; font-weight: 800; position: relative; line-height: 1.45; }
+.faq summary::-webkit-details-marker { display: none; }
+.faq summary::after { content: "+"; position: absolute; right: 2px; top: 50%; transform: translateY(-50%); font-size: 20px; font-weight: 600; color: var(--accent); line-height: 1; }
+.faq details[open] summary::after { content: "−"; }
+.faq details p { margin: 0 0 14px; font-size: 13.5px; color: var(--soft); line-height: 1.65; }
+.faq details a { color: var(--accent); font-weight: 700; }
+
+/* 푸터 */
+.footer { margin-top: 30px; padding: 20px 4px 10px; border-top: 1.5px solid var(--line); text-align: center; font-size: 12px; color: var(--soft); line-height: 1.7; }
+.legal-links { display: flex; justify-content: center; flex-wrap: wrap; gap: 2px 8px; margin: 0 0 10px; font-size: 12.5px; font-weight: 700; }
+.legal-links a { color: var(--soft); text-decoration: none; }
+.legal-links a:hover { text-decoration: underline; }
+.legal-links .sep { opacity: 0.45; }
+.footer p { margin: 2px 0; }
+.footer a { color: var(--soft); }
+.footer .copy { margin-top: 10px; font-size: 11px; opacity: 0.8; }
+
+/* 하단 고정 CTA */
+.sticky-cta { position: fixed; left: 50%; bottom: 0; transform: translate(-50%, 110%); width: 100%; max-width: 480px; display: flex; align-items: center; justify-content: space-between; gap: 10px; padding: 10px 16px calc(10px + env(safe-area-inset-bottom)); background: rgba(255, 250, 242, 0.95); -webkit-backdrop-filter: blur(10px); backdrop-filter: blur(10px); border-top: 1.5px solid var(--line); box-shadow: 0 -6px 20px rgba(120, 80, 40, 0.12); z-index: 50; transition: transform 0.22s ease; visibility: hidden; border-radius: 22px 22px 0 0; }
+.sticky-cta.show { transform: translate(-50%, 0); visibility: visible; }
+.sticky-info { display: flex; flex-direction: column; line-height: 1.3; }
+.sticky-info span { font-family: Jua, sans-serif; font-size: 19px; color: var(--ink); }
+.sticky-info small { font-size: 11px; color: var(--soft); font-weight: 600; }
+.sticky-btn { min-height: 48px; padding: 10px 22px; border-radius: 15px; font-size: 16px; flex: none; }
+
+.toast { position: fixed; left: 50%; bottom: calc(86px + env(safe-area-inset-bottom)); transform: translate(-50%, 14px); max-width: calc(100% - 32px); width: max-content; background: rgba(58, 42, 28, 0.94); color: #FFF8EC; font-size: 13.5px; font-weight: 700; padding: 10px 16px; border-radius: 999px; text-align: center; opacity: 0; pointer-events: none; transition: opacity 0.18s ease, transform 0.18s ease; z-index: 60; line-height: 1.4; }
+.toast.show { opacity: 1; transform: translate(-50%, 0); }
+
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  *, *::before, *::after { transition: none !important; animation: none !important; }
+}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <header class="top">
+    <div class="brand">
+      <img class="avatar" src="./avatar.jpg" width="40" height="40" alt="만수">
+      <span class="brand-text"><strong>만수앤코</strong><span>2027 만수 달력</span></span>
+    </div>
+    <span class="limit-badge">한정 20부</span>
+  </header>
+
+  <main>
+    <section class="hero" aria-label="상품 소개">
+      <p class="eyebrow">🐾 11살 셸티 반려견 만수의 2027</p>
+      <h1>2027 만수<br>탁상 달력</h1>
+      <p class="lead">만수의 12개월을 한 장씩 담은<br><strong>14×14cm</strong> 정사각 탁상 달력</p>
+
+      <figure class="hero-photo">
+        <span class="photo-flag">임시 대표 이미지</span>
+        <img src="./cover.jpg" width="1100" height="1100" alt="2027 만수 탁상 달력 표지 — 만수와 함께하는 365일" fetchpriority="high" decoding="async">
+      </figure>
+      <p class="photo-note">실물 사진은 도착 후 업데이트 예정 (임시 대표 이미지)</p>
+
+      <div class="price-pair" aria-label="가격">
+        <div class="price-chip"><span>1개</span><strong>15,900<em>원</em></strong></div>
+        <div class="price-chip is-best"><span>2개</span><strong>29,000<em>원</em></strong></div>
+      </div>
+      <p class="price-sub">배송비 포함 · 3개 이상은 <a href="mailto:dnjsekd88@naver.com?subject=%5B2027%20%EB%A7%8C%EC%88%98%20%EB%8B%AC%EB%A0%A5%20%EB%AC%B8%EC%9D%98%5D">dnjsekd88@naver.com 문의</a></p>
+
+      <div class="hero-actions">
+        <a class="btn primary" href="#order">주문서 작성하기</a>
+        <button class="btn soft" type="button" data-copy-bank>계좌번호 복사</button>
+      </div>
+
+      <ul class="facts">
+        <li><span class="fi" aria-hidden="true">🗓</span><div><strong>14×14cm 정사각 탁상 달력</strong><span class="sub">2027년 1월 ~ 12월</span></div></li>
+        <li><span class="fi" aria-hidden="true">🐾</span><div><strong>한정 20부 제작</strong><span class="sub">입금 확인 순 순차 발송</span></div></li>
+        <li><span class="fi" aria-hidden="true">📦</span><div><strong>입금 확인 후 1월 초 순차 발송 예정</strong><span class="sub">제작처 12/29 발송분을 받은 뒤 순차 발송</span></div></li>
+      </ul>
+    </section>
+
+    <section class="section" id="preview">
+      <h2><span class="he" aria-hidden="true">🥕</span> 달력에 담긴 만수</h2>
+      <div class="gallery">
+        <figure>
+          <img src="./inside-raincoat.jpg" width="720" height="720" alt="당근 우비를 입은 만수" loading="lazy" decoding="async">
+          <figcaption>당근 우비 만수</figcaption>
+        </figure>
+        <figure>
+          <img src="./inside-songpyeon.jpg" width="720" height="720" alt="송편으로 MANSOO 글자를 만든 만수" loading="lazy" decoding="async">
+          <figcaption>송편 MANSOO</figcaption>
+        </figure>
+      </div>
+      <p class="tiny-note">실제 인쇄본 모습은 도착 후 사진으로 업데이트 예정이에요.</p>
+    </section>
+
+    <section class="section" id="price">
+      <h2><span class="he" aria-hidden="true">🏷️</span> 가격</h2>
+      <div class="price-cards">
+        <div class="price-card">
+          <span class="pc-label">1개</span>
+          <strong class="pc-price">15,900<em>원</em></strong>
+          <span class="pc-note">배송비 포함</span>
+        </div>
+        <div class="price-card best">
+          <span class="pc-badge">2,800원 절약</span>
+          <span class="pc-label">2개</span>
+          <strong class="pc-price">29,000<em>원</em></strong>
+          <span class="pc-note">배송비 포함</span>
+        </div>
+      </div>
+      <p class="price-more">3개 이상 주문은 <a href="mailto:dnjsekd88@naver.com?subject=%5B2027%20%EB%A7%8C%EC%88%98%20%EB%8B%AC%EB%A0%A5%20%EB%AC%B8%EC%9D%98%5D">dnjsekd88@naver.com</a>으로 문의해 주세요.</p>
+    </section>
+
+    <section class="section" id="bank">
+      <h2><span class="he" aria-hidden="true">💛</span> 입금 계좌</h2>
+      <div class="bank-card">
+        <div class="bank-top">
+          <span class="bank-name">카카오뱅크</span>
+          <span class="bank-holder">예금주 조지영 (만수앤코)</span>
+        </div>
+        <p class="bank-num" id="bank-number">3333-39-3938286</p>
+        <button class="btn primary" type="button" data-copy-bank>계좌번호 복사</button>
+        <p class="bank-note">입금자명이 수령인과 다르면 주문서의 ‘입금자명’ 칸에 적어 주세요.</p>
+      </div>
+    </section>
+
+    <section class="section" id="how">
+      <h2><span class="he" aria-hidden="true">📝</span> 주문 방법</h2>
+      <ol class="steps">
+        <li><span class="step-n">1</span><div><strong>주문서 작성</strong><span class="d">아래 주문서를 채워 제출해 주세요.</span></div></li>
+        <li><span class="step-n">2</span><div><strong>계좌이체로 입금</strong><span class="d">카카오뱅크 3333-39-3938286 · 예금주 조지영 (만수앤코)</span></div></li>
+        <li><span class="step-n">3</span><div><strong>입금 확인 후 순차 발송</strong><span class="d">입금 확인 후 1월 초 순차 발송 예정이에요.</span></div></li>
+      </ol>
+    </section>
+
+    <section class="section order" id="order">
+      <h2><span class="he" aria-hidden="true">🐶</span> 주문서 작성</h2>
+      <p class="section-lead">한정 20부 제작 · 입금 확인 순 순차 발송</p>
+
+      <div class="order-done" id="order-done" hidden>
+        <p class="done-title">주문서가 전송되었어요!</p>
+        <p>아래 계좌로 입금해 주시면 확인 후 <strong>1월 초 순차 발송</strong>해 드려요.</p>
+        <p class="done-bank">카카오뱅크 <strong>3333-39-3938286</strong><br>예금주 조지영 (만수앤코)</p>
+        <button class="btn primary" type="button" data-copy-bank>계좌번호 복사</button>
+        <p class="done-note">전송이 안 되었다고 느껴지면 주문서 내용을 복사해 틱톡·인스타 DM이나 <a href="mailto:dnjsekd88@naver.com">dnjsekd88@naver.com</a>으로 보내 주세요.</p>
+      </div>
+
+      <form id="order-form" class="order-form" action="https://formsubmit.co/dnjsekd88@naver.com" method="POST">
+        <input type="hidden" name="_subject" value="[2027 만수 달력 주문]">
+        <input type="hidden" name="_template" value="table">
+        <input type="hidden" name="_captcha" value="false">
+        <input type="hidden" name="_next" value="https://mansuandco.github.io/mansoo-calendar/?ordered=1#order-done">
+        <input type="hidden" name="_honey" value="" style="display:none" tabindex="-1" autocomplete="off">
+        <input type="hidden" name="입금 금액" id="hidden-amount" value="15,900원">
+
+        <fieldset class="field">
+          <legend>수량 선택 <span class="req">필수</span></legend>
+          <div class="qty-options">
+            <label class="qty-option">
+              <input type="radio" name="수량" value="1개 · 15,900원 (배송비 포함)" data-amount="15900" data-label="1개 · 15,900원 (배송비 포함)" checked>
+              <span class="qty-card"><span class="qty-title">1개</span><span class="qty-price">15,900원</span><span class="qty-note">배송비 포함</span></span>
+            </label>
+            <label class="qty-option">
+              <input type="radio" name="수량" value="2개 · 29,000원 (배송비 포함)" data-amount="29000" data-label="2개 · 29,000원 (배송비 포함)">
+              <span class="qty-card"><span class="qty-title">2개</span><span class="qty-price">29,000원</span><span class="qty-note">배송비 포함 · 2,800원 절약</span></span>
+            </label>
+          </div>
+        </fieldset>
+
+        <div class="amount-bar" aria-live="polite">
+          <span>입금 금액</span>
+          <strong id="amount-display">15,900원</strong>
+        </div>
+
+        <div class="field">
+          <label for="order-name">수령인 이름 <span class="req">필수</span></label>
+          <input id="order-name" name="수령인 이름" type="text" required maxlength="30" autocomplete="name" placeholder="받으시는 분 이름">
+        </div>
+
+        <div class="field">
+          <label for="order-phone">연락처 <span class="req">필수</span></label>
+          <input id="order-phone" name="연락처" type="tel" required inputmode="tel" autocomplete="tel" maxlength="20" placeholder="연락처를 적어 주세요">
+          <p class="help">배송·입금 확인 안내에만 사용해요.</p>
+        </div>
+
+        <div class="field">
+          <label for="order-address">배송지 주소 <span class="req">필수</span></label>
+          <textarea id="order-address" name="배송지 주소" required rows="3" maxlength="300" autocomplete="street-address" placeholder="도로명 주소, 상세주소, 우편번호를 함께 적어 주세요"></textarea>
+        </div>
+
+        <div class="field">
+          <label for="order-payer">입금자명 <span class="opt">선택</span></label>
+          <input id="order-payer" name="입금자명" type="text" maxlength="30" placeholder="수령인과 다를 경우에만 적어 주세요">
+        </div>
+
+        <div class="field">
+          <label for="order-memo">요청사항 <span class="opt">선택</span></label>
+          <textarea id="order-memo" name="요청사항" rows="2" maxlength="200" placeholder="예: 부재 시 문 앞에 놓아 주세요"></textarea>
+        </div>
+
+        <div class="consent-box">
+          <label class="consent-head" for="order-consent">
+            <input id="order-consent" type="checkbox" name="개인정보 수집·이용 및 주문·환불 안내 동의" value="동의함" required>
+            <strong>[필수] 개인정보 수집·이용 및 주문·환불 안내에 동의합니다</strong>
+          </label>
+          <ul class="consent-detail">
+            <li>수집·이용 목적: 주문 확인, 입금 확인, 배송</li>
+            <li>수집 항목: 수령인 이름, 연락처, 배송지 주소, 입금자명, 요청사항</li>
+            <li>보관 기간: 배송 완료 후 3개월 보관 후 파기</li>
+            <li>주문·환불 안내: 입금 확인 후 1월 초 순차 발송 예정. 단순 변심은 수령 후 7일 이내 미개봉 상태에서 가능하며 왕복 배송비는 구매자 부담, 제품 하자 시 판매자 부담으로 교환해 드려요. <a href="../refund.html" target="_blank" rel="noopener">환불·취소 정책 보기</a></li>
+          </ul>
+        </div>
+
+        <p class="lock-hint" id="lock-hint">위 필수 동의에 체크하면 주문 버튼이 열려요.</p>
+
+        <button type="submit" class="btn primary submit-btn" id="submit-btn" disabled>주문서 제출하기</button>
+
+        <div class="alt-actions">
+          <button type="button" class="btn ghost" id="copy-btn" disabled>주문서 내용 복사</button>
+          <button type="button" class="btn ghost" id="mail-btn" disabled>메일로 주문하기</button>
+        </div>
+        <p class="form-note">‘주문서 제출하기’를 누르면 주문 내용이 이메일(dnjsekd88@naver.com)로 전송돼요.<br>전송이 어려우면 <strong>주문서 내용 복사</strong>로 틱톡·인스타 DM에 보내 주세요.</p>
+      </form>
+    </section>
+
+    <section class="section" id="faq">
+      <h2><span class="he" aria-hidden="true">💬</span> 자주 묻는 질문</h2>
+      <div class="faq">
+        <details>
+          <summary>어떤 달력인가요?</summary>
+          <p>14×14cm 정사각 탁상 달력이에요. 2027년 1월부터 12월까지, 한 달에 한 장씩 만수의 사진이 들어가요. 한정 20부 제작이에요.</p>
+        </details>
+        <details>
+          <summary>배송비가 따로 있나요?</summary>
+          <p>아니요, 가격에 배송비가 포함되어 있어요. 1개 15,900원 · 2개 29,000원이에요.</p>
+        </details>
+        <details>
+          <summary>언제 발송되나요?</summary>
+          <p>제작처에서 12월 29일 발송 예정인 달력을 받은 뒤, 입금 확인 순서대로 1월 초에 순차 발송해요. 배송 상황에 따라 조금 늦어질 수 있어요.</p>
+        </details>
+        <details>
+          <summary>3개 이상도 주문할 수 있나요?</summary>
+          <p>네, 3개 이상은 <a href="mailto:dnjsekd88@naver.com">dnjsekd88@naver.com</a>으로 문의해 주세요.</p>
+        </details>
+        <details>
+          <summary>환불·교환은 어떻게 되나요?</summary>
+          <p>단순 변심은 수령 후 7일 이내 미개봉 상태에서 가능하며 왕복 배송비는 구매자 부담이에요. 제품 하자 시 판매자 부담으로 교환해 드려요. 자세한 내용은 <a href="../refund.html">환불·취소 정책</a>에서 확인할 수 있어요.</p>
+        </details>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <nav class="legal-links" aria-label="법적 문서">
+      <a href="../terms.html">이용약관</a><span class="sep">·</span>
+      <a href="../privacy.html">개인정보처리방침</a><span class="sep">·</span>
+      <a href="../refund.html">환불·취소 정책</a>
+    </nav>
+    <p>만수앤코 · 대표: 조지영 · 사업자등록번호: 134-40-01424 (간이과세자)</p>
+    <p>사업장 소재지: 경기도 김포시 돌문로 63, 나동 2층 203호(사우동, 칠성아파트)</p>
+    <p>고객문의: <a href="mailto:dnjsekd88@naver.com">dnjsekd88@naver.com</a> · 통신판매업 신고번호: 신고 진행 중</p>
+    <p class="copy">© 만수앤코</p>
+  </footer>
+</div>
+
+<div class="sticky-cta" id="sticky-cta">
+  <div class="sticky-info">
+    <span>1개 15,900원~</span>
+    <small>배송비 포함 · 한정 20부</small>
+  </div>
+  <a class="btn primary sticky-btn" href="#order">주문하기</a>
+</div>
+
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<script>
+(function () {
+  'use strict';
+
+  var BANK_NUMBER = '3333-39-3938286';
+  var CONTACT_EMAIL = 'dnjsekd88@naver.com';
+  var form = document.getElementById('order-form');
+  if (!form) return;
+
+  var consent = document.getElementById('order-consent');
+  var submitBtn = document.getElementById('submit-btn');
+  var copyBtn = document.getElementById('copy-btn');
+  var mailBtn = document.getElementById('mail-btn');
+  var lockHint = document.getElementById('lock-hint');
+  var amountDisplay = document.getElementById('amount-display');
+  var hiddenAmount = document.getElementById('hidden-amount');
+  var toast = document.getElementById('toast');
+  var toastTimer = null;
+
+  function formatWon(n) {
+    return Number(n).toLocaleString('ko-KR') + '원';
+  }
+
+  function showToast(msg) {
+    toast.textContent = msg;
+    toast.classList.add('show');
+    clearTimeout(toastTimer);
+    toastTimer = setTimeout(function () { toast.classList.remove('show'); }, 2800);
+  }
+
+  function fallbackCopy(text, onDone) {
+    var ta = document.createElement('textarea');
+    ta.value = text;
+    ta.setAttribute('readonly', '');
+    ta.style.position = 'fixed';
+    ta.style.top = '-1000px';
+    ta.style.opacity = '0';
+    document.body.appendChild(ta);
+    ta.select();
+    ta.setSelectionRange(0, text.length);
+    var ok = false;
+    try { ok = document.execCommand('copy'); } catch (e) { ok = false; }
+    document.body.removeChild(ta);
+    if (ok) {
+      onDone();
+    } else {
+      showToast('복사가 안 되면 길게 눌러 선택해 주세요: ' + BANK_NUMBER);
+    }
+  }
+
+  function copyText(text, onDone) {
+    if (navigator.clipboard && window.isSecureContext) {
+      navigator.clipboard.writeText(text).then(onDone, function () { fallbackCopy(text, onDone); });
+    } else {
+      fallbackCopy(text, onDone);
+    }
+  }
+
+  /* 계좌번호 복사 버튼 (여러 개) */
+  var bankBtns = document.querySelectorAll('[data-copy-bank]');
+  for (var i = 0; i < bankBtns.length; i++) {
+    bankBtns[i].addEventListener('click', function () {
+      var btn = this;
+      copyText(BANK_NUMBER, function () {
+        showToast('계좌번호를 복사했어요 🧡');
+        var prev = btn.textContent;
+        btn.textContent = '복사 완료!';
+        btn.classList.add('copied');
+        setTimeout(function () {
+          btn.textContent = prev;
+          btn.classList.remove('copied');
+        }, 1800);
+      });
+    });
+  }
+
+  /* 수량 선택 → 입금 금액 자동 갱신 */
+  var radios = form.querySelectorAll('input[name="수량"]');
+  function getSelectedQty() {
+    for (var j = 0; j < radios.length; j++) {
+      if (radios[j].checked) return radios[j];
+    }
+    return radios[0];
+  }
+  function syncAmount() {
+    var r = getSelectedQty();
+    if (!r) return;
+    var amount = Number(r.getAttribute('data-amount'));
+    amountDisplay.textContent = formatWon(amount);
+    hiddenAmount.value = formatWon(amount);
+  }
+  for (var k = 0; k < radios.length; k++) {
+    radios[k].addEventListener('change', syncAmount);
+  }
+  syncAmount();
+
+  /* 필수 동의 전에는 제출·복사·메일 버튼 잠금 */
+  function syncConsent() {
+    var ok = consent.checked;
+    submitBtn.disabled = !ok;
+    copyBtn.disabled = !ok;
+    mailBtn.disabled = !ok;
+    lockHint.classList.toggle('hide', ok);
+  }
+  consent.addEventListener('change', syncConsent);
+  syncConsent();
+
+  function buildOrderText() {
+    var r = getSelectedQty();
+    var name = document.getElementById('order-name').value.trim();
+    var phone = document.getElementById('order-phone').value.trim();
+    var addr = document.getElementById('order-address').value.trim().replace(/\s*\n+\s*/g, ' ');
+    var payer = document.getElementById('order-payer').value.trim();
+    var memo = document.getElementById('order-memo').value.trim();
+    return [
+      '[2027 만수 달력 주문]',
+      '· 수량: ' + r.getAttribute('data-label'),
+      '· 입금 금액: ' + formatWon(Number(r.getAttribute('data-amount'))),
+      '· 수령인: ' + name,
+      '· 연락처: ' + phone,
+      '· 배송지: ' + addr,
+      '· 입금자명: ' + (payer || '수령인과 동일'),
+      '· 요청사항: ' + (memo || '없음'),
+      '· 입금 계좌: 카카오뱅크 ' + BANK_NUMBER + ' (예금주: 조지영 (만수앤코))'
+    ].join('\n');
+  }
+
+  /* 제출 */
+  form.addEventListener('submit', function (e) {
+    if (!consent.checked) {
+      e.preventDefault();
+      showToast('필수 동의에 체크해 주세요');
+      return;
+    }
+    submitBtn.disabled = true;
+    submitBtn.textContent = '전송 중...';
+  });
+  window.addEventListener('pageshow', function () {
+    submitBtn.textContent = '주문서 제출하기';
+    syncConsent();
+  });
+
+  /* 주문서 내용 복사 (틱톡·인스타 DM용) */
+  copyBtn.addEventListener('click', function () {
+    if (!consent.checked) return;
+    if (typeof form.reportValidity === 'function' && !form.reportValidity()) return;
+    copyText(buildOrderText(), function () {
+      showToast('주문서 내용을 복사했어요. 틱톡·인스타 DM으로 보내 주세요!');
+      var prev = copyBtn.textContent;
+      copyBtn.textContent = '복사 완료!';
+      setTimeout(function () { copyBtn.textContent = prev; }, 1800);
+    });
+  });
+
+  /* 메일로 주문하기 (예비) */
+  mailBtn.addEventListener('click', function () {
+    if (!consent.checked) return;
+    if (typeof form.reportValidity === 'function' && !form.reportValidity()) return;
+    var subject = '[2027 만수 달력 주문]';
+    var body = buildOrderText();
+    window.location.href = 'mailto:' + CONTACT_EMAIL + '?subject=' + encodeURIComponent(subject) + '&body=' + encodeURIComponent(body);
+  });
+
+  /* FormSubmit 전송 후 돌아온 화면 (?ordered=1#order-done) */
+  var done = document.getElementById('order-done');
+  try {
+    var params = new URLSearchParams(window.location.search);
+    if (params.get('ordered') === '1') {
+      done.hidden = false;
+      setTimeout(function () {
+        done.scrollIntoView({ behavior: 'smooth', block: 'start' });
+      }, 80);
+    }
+  } catch (e) {}
+
+  /* 하단 고정 CTA: 히어로를 지나면 보이고, 주문서 구간에서는 숨김 */
+  var sticky = document.getElementById('sticky-cta');
+  var orderSection = document.getElementById('order');
+  var orderVisible = false;
+  function updateSticky() {
+    var show = window.scrollY > 340 && !orderVisible;
+    sticky.classList.toggle('show', show);
+  }
+  if ('IntersectionObserver' in window) {
+    new IntersectionObserver(function (entries) {
+      orderVisible = entries[0].isIntersecting;
+      updateSticky();
+    }, { threshold: 0.12 }).observe(orderSection);
+  }
+  window.addEventListener('scroll', updateSticky, { passive: true });
+  window.addEventListener('resize', updateSticky);
+  updateSticky();
+})();
+</script>
+</body>
+</html>
