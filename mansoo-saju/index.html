@@ -1499,6 +1499,24 @@ body {
   word-break: break-all;
 }
 
+/* 카드결제 테스트(비회원) — PG 심사 중 테스트 모드 안내 */
+.card-test-box {
+  margin-top: 10px;
+  padding: 14px;
+  border: 1.5px dashed var(--seal);
+  border-radius: 14px;
+  background: var(--bg-elev);
+  font-size: 13.5px;
+  line-height: 1.6;
+}
+.ct-head { display: flex; flex-wrap: wrap; align-items: center; gap: 6px 8px; }
+.ct-head strong { font-size: 14.5px; font-weight: 800; }
+.ct-badge { font-size: 11px; font-weight: 800; color: var(--seal); border: 1px solid var(--seal); border-radius: 999px; padding: 2px 8px; line-height: 1.5; white-space: nowrap; }
+.ct-desc { margin: 8px 0 0; font-size: 12.5px; color: var(--ink-soft); }
+.ct-desc strong { color: var(--seal); font-weight: 800; }
+.card-test-btn { width: 100%; margin-top: 10px; }
+.ct-small { margin: 8px 0 0; font-size: 11.5px; color: var(--ink-soft); text-align: center; }
+
 .biz-footer {
   margin-top: 26px;
   padding: 16px 12px 2px;
@@ -1739,6 +1757,15 @@ body {
             <p class="bank-note">위 계좌로 <strong id="hBankAmount2">4,900원</strong>을 입금한 뒤 입금자명과 플랜을 알려 주세요. 입금 확인 후 영업일 기준 1일 이내에 상세 리포트 열람 방법을 안내해 드립니다.</p>
             <a class="bank-mail-btn" id="hBankMailBtn" href="mailto:dnjsekd88@naver.com">입금 확인 문의 메일 보내기 · dnjsekd88@naver.com</a>
           </div>
+          <div class="card-test-box" id="hCardTestBox">
+            <div class="ct-head">
+              <strong>💳 카드결제 테스트 (비회원)</strong>
+              <span class="ct-badge">테스트 모드 · 실제 청구 없음</span>
+            </div>
+            <p class="ct-desc">현재 PG 심사 중으로 카드결제는 <strong>테스트 모드(실제 청구 없음)</strong>로 열립니다. 로그인 없이 선택한 플랜 금액 그대로 토스페이먼츠 테스트 결제창이 열려요.</p>
+            <button type="button" class="pay-btn card-test-btn" id="hCardTestBtn">카드결제 테스트 (비회원) · <span id="hCardTestAmount">4,900원</span></button>
+            <p class="ct-small">테스트 결제는 실제로 청구·승인되지 않아요. 정식 오픈 전까지는 위 계좌이체를 이용해 주세요.</p>
+          </div>
           <p class="demo-notice" id="hDemoNotice">※ 현재는 결제 연동 준비 중(데모)입니다. 버튼을 누르면 샘플로 상세 풀이를 미리 체험할 수 있어요.</p>
         </div>
 
@@ -1781,7 +1808,7 @@ body {
     </div>
     <p>상호: 만수앤코 · 대표: 조지영 · 사업자등록번호: 134-40-01424 (간이과세자)</p>
     <p>사업장 소재지: 경기도 김포시 돌문로 63, 나동 2층 203호(사우동, 칠성아파트)</p>
-    <p>고객문의: <a href="mailto:dnjsekd88@naver.com">dnjsekd88@naver.com</a> · 통신판매업 신고번호: 신고 진행 중</p>
+    <p>고객문의: <a href="mailto:dnjsekd88@naver.com">dnjsekd88@naver.com</a> · 고객센터: <a href="tel:010-4972-6079">010-4972-6079</a> · 통신판매업 신고번호: 신고 진행 중</p>
     <p class="biz-copy">© 만수앤코 · 사주 콘텐츠는 재미·참고용이며 확정적 미래 예측이 아닙니다.</p>
   </footer>
 </div>
@@ -1838,9 +1865,10 @@ var PAYMENT_CONFIG = {
   },
   /* 토스페이먼츠 결제창 연동 자리 — 전자계약 후 발급되는 클라이언트 키를 넣어 주세요 */
   toss: {
-    clientKey: '',
-    successUrl: 'https://mansuandco.github.io/mansoo-saju/?payment=success',
-    failUrl: 'https://mansuandco.github.io/mansoo-saju/?payment=fail',
+    clientKey: '', /* 정식 계약 후 발급되는 클라이언트 키 — 비워 두면 실결제 모드는 열리지 않습니다 */
+    testClientKey: 'test_ck_ALnQvDd2VJqOwQ0XeeYP3Mj7X41m', /* 토스페이먼츠 개발자센터 공개 문서 테스트 키 (실제 청구 없음) */
+    successUrl: 'https://mansuandco.github.io/success.html?from=mansoo-saju',
+    failUrl: 'https://mansuandco.github.io/fail.html?from=mansoo-saju',
     sdkUrl: 'https://js.tosspayments.com/v2/standard'
   },
   plans: {
@@ -2765,35 +2793,51 @@ function syncHumanPayControl() {
       note.textContent = '';
     }
   }
+  var hCtAmt = document.getElementById('hCardTestAmount');
+  if (hCtAmt) {
+    var hCtCfg = PAYMENT_CONFIG.plans[hState.plan];
+    if (hCtCfg) hCtAmt.textContent = hCtCfg.priceText;
+  }
   syncHumanBankBox();
 }
 
-function startTossPaymentHuman() {
+function tossReturnUrlHuman(page) {
+  try {
+    var u = new URL('../' + page, location.href);
+    u.search = '?from=mansoo-saju';
+    return u.href;
+  } catch (e) {
+    return 'https://mansuandco.github.io/' + page + '?from=mansoo-saju';
+  }
+}
+
+function startTossPaymentHuman(testMode) {
   var toss = PAYMENT_CONFIG.toss;
   var cfg = PAYMENT_CONFIG.plans[hState.plan];
   if (!cfg) return;
-  if (!toss.clientKey) {
+  var clientKey = testMode ? toss.testClientKey : toss.clientKey;
+  if (!clientKey) {
     toast('토스페이먼츠 연동 준비 중입니다 · 계약 후 카드 결제가 열립니다');
     return;
   }
   function request() {
     try {
-      var payments = window.TossPayments(toss.clientKey);
+      var tossPayments = window.TossPayments(clientKey);
+      /* SDK v2 결제창 — 비회원 결제는 customerKey 에 TossPayments.ANONYMOUS 를 넣습니다. */
+      var payment = tossPayments.payment({ customerKey: window.TossPayments.ANONYMOUS });
       var req = {
         method: 'CARD',
         amount: { currency: PAYMENT_CONFIG.currency, value: cfg.price },
         orderId: 'MS-' + Date.now(),
         orderName: cfg.name,
-        successUrl: toss.successUrl,
-        failUrl: toss.failUrl
+        successUrl: tossReturnUrlHuman('success.html'),
+        failUrl: tossReturnUrlHuman('fail.html')
       };
-      if (PAYMENT_CONFIG.business && PAYMENT_CONFIG.business.email) {
-        req.customerEmail = PAYMENT_CONFIG.business.email;
-      }
-      /* ※ 결제 최종 승인(confirm)은 서버(백엔드)에서 처리해야 합니다. 정적 페이지만으로는
-         successUrl 도착 후 승인 확인 없이 열람 상태를 바꾸지 않습니다. */
-      payments.requestPayment(req).catch(function() {
-        toast('결제가 취소되었거나 진행되지 않았어요');
+      /* ※ 공개 문서 테스트 키(testMode)로는 실제 청구·승인이 일어나지 않습니다.
+         정식 키를 넣은 뒤에도 결제 최종 승인(confirm)은 서버(백엔드)에서 처리해야 합니다. */
+      payment.requestPayment(req).catch(function(err) {
+        if (err && err.code === 'PAY_PROCESS_CANCELED') toast('결제가 취소되었어요');
+        else toast('결제창을 열지 못했어요 · 잠시 후 다시 시도해 주세요');
       });
     } catch (err) {
       toast('토스페이먼츠 결제창을 열 수 없습니다');
@@ -3331,6 +3375,10 @@ function resetDogChipButtons() {
 
 /* ---------- 계좌이체 복사 · 결제 전 안내 동의 확인 · 토스페이먼츠 복귀 안내 ---------- */
 (function initPaymentUI() {
+  var cardTestBtn = document.getElementById('hCardTestBtn');
+  if (cardTestBtn) {
+    cardTestBtn.addEventListener('click', function() { startTossPaymentHuman(true); });
+  }
   var copyBtn = document.getElementById('hBankCopyBtn');
   if (copyBtn) {
     copyBtn.addEventListener('click', function() {

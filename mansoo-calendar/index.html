@@ -198,6 +198,16 @@ a:focus-visible, button:focus-visible, input:focus-visible, textarea:focus-visib
 .amount-bar span { font-size: 13.5px; font-weight: 800; color: var(--accent); }
 .amount-bar strong { font-family: Jua, sans-serif; font-weight: 400; font-size: 26px; color: var(--accent); line-height: 1.1; }
 
+/* 카드결제 테스트(비회원) — PG 심사 중 테스트 모드 안내 */
+.card-test-box { padding: 14px; border-radius: 18px; background: #FFFAF3; border: 1.5px dashed #E2B98C; }
+.ct-head { display: flex; flex-wrap: wrap; align-items: center; gap: 6px 8px; }
+.ct-head strong { font-size: 14.5px; font-weight: 800; color: var(--ink); }
+.ct-badge { font-size: 11px; font-weight: 800; color: #8A4A12; background: var(--yellow); border: 1px solid #F1CC6B; border-radius: 999px; padding: 2px 8px; line-height: 1.5; white-space: nowrap; }
+.ct-desc { margin: 8px 0 0; font-size: 12.5px; font-weight: 600; color: var(--soft); line-height: 1.55; }
+.ct-desc strong { color: var(--accent); font-weight: 800; }
+.ct-btn { width: 100%; margin-top: 10px; min-height: 48px; font-size: 15px; padding: 10px 12px; }
+.ct-small { margin: 8px 0 0; font-size: 11.5px; color: var(--soft); line-height: 1.5; text-align: center; }
+
 .consent-box { background: #FFFAF3; border: 1.5px solid var(--line); border-radius: 18px; padding: 12px 13px; }
 .consent-head { display: flex; gap: 10px; align-items: flex-start; cursor: pointer; font-size: 14px; line-height: 1.45; }
 .consent-head input { flex: none; width: 22px; height: 22px; margin: 0; accent-color: var(--accent); cursor: pointer; }
@@ -388,6 +398,16 @@ a:focus-visible, button:focus-visible, input:focus-visible, textarea:focus-visib
           <strong id="amount-display">14,900원</strong>
         </div>
 
+        <div class="card-test-box" id="card-test">
+          <div class="ct-head">
+            <strong>💳 카드결제 테스트 (비회원)</strong>
+            <span class="ct-badge">테스트 모드 · 실제 청구 없음</span>
+          </div>
+          <p class="ct-desc">현재 PG 심사 중으로 카드결제는 <strong>테스트 모드(실제 청구 없음)</strong>로 열립니다. 로그인 없이, 위에서 고른 수량(1개 14,900원 / 2개 28,000원) 그대로 토스페이먼츠 테스트 결제창이 열려요.</p>
+          <button type="button" class="btn ghost ct-btn" id="card-test-btn">카드결제 테스트 (비회원) · <span id="card-test-amount">14,900원</span></button>
+          <p class="ct-small">테스트 결제는 실제로 청구·승인되지 않아요. 정식 오픈 전까지는 아래 계좌이체 주문을 이용해 주세요.</p>
+        </div>
+
         <div class="field">
           <label for="order-name">수령인 이름 <span class="req">필수</span></label>
           <input id="order-name" name="수령인 이름" type="text" required maxlength="30" autocomplete="name" placeholder="받으시는 분 이름">
@@ -475,7 +495,7 @@ a:focus-visible, button:focus-visible, input:focus-visible, textarea:focus-visib
     </nav>
     <p>만수앤코 · 대표: 조지영 · 사업자등록번호: 134-40-01424 (간이과세자)</p>
     <p>사업장 소재지: 경기도 김포시 돌문로 63, 나동 2층 203호(사우동, 칠성아파트)</p>
-    <p>고객문의: <a href="mailto:dnjsekd88@naver.com">dnjsekd88@naver.com</a> · 통신판매업 신고번호: 신고 진행 중</p>
+    <p>고객문의: <a href="mailto:dnjsekd88@naver.com">dnjsekd88@naver.com</a> · 고객센터: <a href="tel:010-4972-6079">010-4972-6079</a> · 통신판매업 신고번호: 신고 진행 중</p>
     <p class="copy">© 만수앤코</p>
   </footer>
 </div>
@@ -580,11 +600,67 @@ a:focus-visible, button:focus-visible, input:focus-visible, textarea:focus-visib
     var amount = Number(r.getAttribute('data-amount'));
     amountDisplay.textContent = formatWon(amount);
     hiddenAmount.value = formatWon(amount);
+    var cardTestAmount = document.getElementById('card-test-amount');
+    if (cardTestAmount) cardTestAmount.textContent = formatWon(amount);
   }
   for (var k = 0; k < radios.length; k++) {
     radios[k].addEventListener('change', syncAmount);
   }
   syncAmount();
+
+  /* 카드결제 테스트(비회원) — 토스페이먼츠 개발자센터 공개 문서용 테스트 키(실제 청구 없음).
+     SDK v2 결제창 SDK 에서 비회원은 customerKey 에 TossPayments.ANONYMOUS 를 넣습니다. */
+  var TOSS_TEST = {
+    clientKey: 'test_ck_ALnQvDd2VJqOwQ0XeeYP3Mj7X41m',
+    sdkUrl: 'https://js.tosspayments.com/v2/standard'
+  };
+  function tossReturnUrl(page) {
+    try {
+      var u = new URL('../' + page, location.href);
+      u.search = '?from=mansoo-calendar';
+      return u.href;
+    } catch (e) {
+      return 'https://mansuandco.github.io/' + page + '?from=mansoo-calendar';
+    }
+  }
+  var cardTestBtn = document.getElementById('card-test-btn');
+  function startCardTestPayment() {
+    var r = getSelectedQty();
+    if (!r) return;
+    var amount = Number(r.getAttribute('data-amount'));
+    var orderName = '2027 만수 탁상 달력 ' + (amount === 28000 ? '2개' : '1개');
+    function request() {
+      try {
+        var tossPayments = window.TossPayments(TOSS_TEST.clientKey);
+        var payment = tossPayments.payment({ customerKey: window.TossPayments.ANONYMOUS });
+        var nameInput = document.getElementById('order-name');
+        var req = {
+          method: 'CARD',
+          amount: { currency: 'KRW', value: amount },
+          orderId: 'MSC-' + Date.now(),
+          orderName: orderName,
+          successUrl: tossReturnUrl('success.html'),
+          failUrl: tossReturnUrl('fail.html')
+        };
+        if (nameInput && nameInput.value.trim()) req.customerName = nameInput.value.trim();
+        /* 테스트 키이므로 실제 청구·승인은 일어나지 않습니다. */
+        payment.requestPayment(req).catch(function (err) {
+          if (err && err.code === 'PAY_PROCESS_CANCELED') showToast('결제 테스트가 취소되었어요');
+          else showToast('결제창을 열지 못했어요 · 잠시 후 다시 시도해 주세요');
+        });
+      } catch (err) {
+        showToast('토스페이먼츠 결제창을 열 수 없어요');
+      }
+    }
+    if (window.TossPayments) { request(); return; }
+    cardTestBtn.disabled = true;
+    var s = document.createElement('script');
+    s.src = TOSS_TEST.sdkUrl;
+    s.onload = function () { cardTestBtn.disabled = false; request(); };
+    s.onerror = function () { cardTestBtn.disabled = false; showToast('토스페이먼츠를 불러오지 못했어요'); };
+    document.head.appendChild(s);
+  }
+  if (cardTestBtn) cardTestBtn.addEventListener('click', startCardTestPayment);
 
   /* 필수 동의 전에는 제출·복사·메일 버튼 잠금 */
   function syncConsent() {
