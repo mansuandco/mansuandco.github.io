@@ -671,7 +671,7 @@ a:focus-visible, button:focus-visible, input:focus-visible, textarea:focus-visib
             successUrl: tossReturnUrl('success.html'),
             failUrl: tossReturnUrl('fail.html')
           }).catch(function (err) {
-            if (err && err.code === 'PAY_PROCESS_CANCELED') showToast('결제 테스트가 취소되었어요');
+            if (err && (err.code === 'PAY_PROCESS_CANCELED' || err.code === 'USER_CANCEL')) showToast('결제 테스트가 취소되었어요');
             else showToast('결제창을 열지 못했어요 · 잠시 후 다시 시도해 주세요');
           });
         });

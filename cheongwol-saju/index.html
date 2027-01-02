@@ -2738,7 +2738,7 @@ function startTossPayment(scope, planCode, testMode) {
           successUrl: tossReturnUrl('success.html'),
           failUrl: tossReturnUrl('fail.html')
         }).catch(function (err) {
-          if (err && err.code === 'PAY_PROCESS_CANCELED') toast('결제가 취소되었어요');
+          if (err && (err.code === 'PAY_PROCESS_CANCELED' || err.code === 'USER_CANCEL')) toast('결제가 취소되었어요');
           else toast('결제창을 열지 못했어요 · 잠시 후 다시 시도해 주세요');
         });
       });
