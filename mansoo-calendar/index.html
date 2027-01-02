@@ -608,10 +608,10 @@ a:focus-visible, button:focus-visible, input:focus-visible, textarea:focus-visib
   }
   syncAmount();
 
-  /* 카드결제 테스트(비회원) — 토스페이먼츠 개발자센터 공개 문서용 테스트 키(실제 청구 없음).
-     SDK v2 결제창 SDK 에서 비회원은 customerKey 에 TossPayments.ANONYMOUS 를 넣습니다. */
+  /* 카드결제 테스트(비회원) — 토스페이먼츠 개발자센터 샌드박스 공개 테스트 키(실제 청구 없음).
+     SDK v2 결제창형(renderPaymentWindow) + 비회원(customerKey: TossPayments.ANONYMOUS) 흐름입니다. */
   var TOSS_TEST = {
-    clientKey: 'test_ck_ALnQvDd2VJqOwQ0XeeYP3Mj7X41m',
+    clientKey: 'test_gck_docs_Ovk5rk1EwkEbP0W43n07xlzm',
     sdkUrl: 'https://js.tosspayments.com/v2/standard'
   };
   function tossReturnUrl(page) {
@@ -624,41 +624,68 @@ a:focus-visible, button:focus-visible, input:focus-visible, textarea:focus-visib
     }
   }
   var cardTestBtn = document.getElementById('card-test-btn');
+  var tossSdkPromise = null;
+  function loadTossSdk(onReady, onFail) {
+    if (window.TossPayments) { onReady(); return; }
+    if (!tossSdkPromise) {
+      tossSdkPromise = new Promise(function (resolve, reject) {
+        var s = document.createElement('script');
+        s.src = TOSS_TEST.sdkUrl;
+        s.onload = resolve;
+        s.onerror = reject;
+        document.head.appendChild(s);
+      });
+    }
+    tossSdkPromise.then(onReady, onFail);
+  }
+  var cardTestWindow = null;
   function startCardTestPayment() {
     var r = getSelectedQty();
     if (!r) return;
     var amount = Number(r.getAttribute('data-amount'));
     var orderName = '2027 만수 탁상 달력 ' + (amount === 28000 ? '2개' : '1개');
-    function request() {
+    cardTestBtn.disabled = true;
+    loadTossSdk(function () {
+      var widgets;
       try {
         var tossPayments = window.TossPayments(TOSS_TEST.clientKey);
-        var payment = tossPayments.payment({ customerKey: window.TossPayments.ANONYMOUS });
-        var nameInput = document.getElementById('order-name');
-        var req = {
-          method: 'CARD',
-          amount: { currency: 'KRW', value: amount },
-          orderId: 'MSC-' + Date.now(),
-          orderName: orderName,
-          successUrl: tossReturnUrl('success.html'),
-          failUrl: tossReturnUrl('fail.html')
-        };
-        if (nameInput && nameInput.value.trim()) req.customerName = nameInput.value.trim();
-        /* 테스트 키이므로 실제 청구·승인은 일어나지 않습니다. */
-        payment.requestPayment(req).catch(function (err) {
-          if (err && err.code === 'PAY_PROCESS_CANCELED') showToast('결제 테스트가 취소되었어요');
-          else showToast('결제창을 열지 못했어요 · 잠시 후 다시 시도해 주세요');
-        });
+        widgets = tossPayments.widgets({ customerKey: window.TossPayments.ANONYMOUS });
       } catch (err) {
+        cardTestBtn.disabled = false;
         showToast('토스페이먼츠 결제창을 열 수 없어요');
+        return;
       }
-    }
-    if (window.TossPayments) { request(); return; }
-    cardTestBtn.disabled = true;
-    var s = document.createElement('script');
-    s.src = TOSS_TEST.sdkUrl;
-    s.onload = function () { cardTestBtn.disabled = false; request(); };
-    s.onerror = function () { cardTestBtn.disabled = false; showToast('토스페이먼츠를 불러오지 못했어요'); };
-    document.head.appendChild(s);
+      widgets.setAmount({ value: amount, currency: 'KRW' }).then(function () {
+        if (cardTestWindow) { try { cardTestWindow.destroy(); } catch (e) {} cardTestWindow = null; }
+        return widgets.renderPaymentWindow({
+          orderName: orderName,
+          variantKey: { paymentMethod: 'DEFAULT', agreement: 'AGREEMENT' }
+        });
+      }).then(function (paymentWindow) {
+        cardTestWindow = paymentWindow;
+        paymentWindow.on('paymentRequest', function () {
+          /* 테스트 키이므로 실제 청구·승인은 일어나지 않습니다. */
+          widgets.requestPayment({
+            orderId: 'MSC-' + Date.now(),
+            orderName: orderName,
+            successUrl: tossReturnUrl('success.html'),
+            failUrl: tossReturnUrl('fail.html')
+          }).catch(function (err) {
+            if (err && err.code === 'PAY_PROCESS_CANCELED') showToast('결제 테스트가 취소되었어요');
+            else showToast('결제창을 열지 못했어요 · 잠시 후 다시 시도해 주세요');
+          });
+        });
+        paymentWindow.on('cancel', function () { cardTestWindow = null; });
+      }).catch(function () {
+        showToast('토스페이먼츠 결제창을 열지 못했어요 · 잠시 후 다시 시도해 주세요');
+      }).then(function () {
+        cardTestBtn.disabled = false;
+      });
+    }, function () {
+      tossSdkPromise = null;
+      cardTestBtn.disabled = false;
+      showToast('토스페이먼츠를 불러오지 못했어요');
+    });
   }
   if (cardTestBtn) cardTestBtn.addEventListener('click', startCardTestPayment);
 

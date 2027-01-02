@@ -1866,7 +1866,7 @@ var PAYMENT_CONFIG = {
   /* 토스페이먼츠 결제창 연동 자리 — 전자계약 후 발급되는 클라이언트 키를 넣어 주세요 */
   toss: {
     clientKey: '', /* 정식 계약 후 발급되는 클라이언트 키 — 비워 두면 실결제 모드는 열리지 않습니다 */
-    testClientKey: 'test_ck_ALnQvDd2VJqOwQ0XeeYP3Mj7X41m', /* 토스페이먼츠 개발자센터 공개 문서 테스트 키 (실제 청구 없음) */
+    testClientKey: 'test_gck_docs_Ovk5rk1EwkEbP0W43n07xlzm', /* 토스페이먼츠 개발자센터 샌드박스 공개 테스트 키 (실제 청구 없음) */
     successUrl: 'https://mansuandco.github.io/success.html?from=mansoo-saju',
     failUrl: 'https://mansuandco.github.io/fail.html?from=mansoo-saju',
     sdkUrl: 'https://js.tosspayments.com/v2/standard'
@@ -2811,6 +2811,23 @@ function tossReturnUrlHuman(page) {
   }
 }
 
+var tossSdkPromise = null;
+function loadTossSdkHuman(onReady, onFail) {
+  if (window.TossPayments) { onReady(); return; }
+  if (!tossSdkPromise) {
+    tossSdkPromise = new Promise(function (resolve, reject) {
+      var s = document.createElement('script');
+      s.src = PAYMENT_CONFIG.toss.sdkUrl;
+      s.onload = resolve;
+      s.onerror = reject;
+      document.head.appendChild(s);
+    });
+  }
+  tossSdkPromise.then(onReady, onFail);
+}
+
+var tossPaymentWindowHuman = null;
+var tossOpeningHuman = false;
 function startTossPaymentHuman(testMode) {
   var toss = PAYMENT_CONFIG.toss;
   var cfg = PAYMENT_CONFIG.plans[hState.plan];
@@ -2820,35 +2837,52 @@ function startTossPaymentHuman(testMode) {
     toast('토스페이먼츠 연동 준비 중입니다 · 계약 후 카드 결제가 열립니다');
     return;
   }
-  function request() {
+  if (tossOpeningHuman) return;
+  tossOpeningHuman = true;
+  var orderName = cfg.name;
+  loadTossSdkHuman(function () {
+    var widgets;
     try {
       var tossPayments = window.TossPayments(clientKey);
-      /* SDK v2 결제창 — 비회원 결제는 customerKey 에 TossPayments.ANONYMOUS 를 넣습니다. */
-      var payment = tossPayments.payment({ customerKey: window.TossPayments.ANONYMOUS });
-      var req = {
-        method: 'CARD',
-        amount: { currency: PAYMENT_CONFIG.currency, value: cfg.price },
-        orderId: 'MS-' + Date.now(),
-        orderName: cfg.name,
-        successUrl: tossReturnUrlHuman('success.html'),
-        failUrl: tossReturnUrlHuman('fail.html')
-      };
-      /* ※ 공개 문서 테스트 키(testMode)로는 실제 청구·승인이 일어나지 않습니다.
-         정식 키를 넣은 뒤에도 결제 최종 승인(confirm)은 서버(백엔드)에서 처리해야 합니다. */
-      payment.requestPayment(req).catch(function(err) {
-        if (err && err.code === 'PAY_PROCESS_CANCELED') toast('결제가 취소되었어요');
-        else toast('결제창을 열지 못했어요 · 잠시 후 다시 시도해 주세요');
-      });
+      /* SDK v2 결제창형 — 비회원 결제는 customerKey 에 TossPayments.ANONYMOUS 를 넣습니다. */
+      widgets = tossPayments.widgets({ customerKey: window.TossPayments.ANONYMOUS });
     } catch (err) {
+      tossOpeningHuman = false;
       toast('토스페이먼츠 결제창을 열 수 없습니다');
+      return;
     }
-  }
-  if (window.TossPayments) { request(); return; }
-  var s = document.createElement('script');
-  s.src = toss.sdkUrl;
-  s.onload = request;
-  s.onerror = function() { toast('토스페이먼츠 결제창을 불러오지 못했습니다'); };
-  document.head.appendChild(s);
+    widgets.setAmount({ value: cfg.price, currency: PAYMENT_CONFIG.currency }).then(function () {
+      if (tossPaymentWindowHuman) { try { tossPaymentWindowHuman.destroy(); } catch (e) {} tossPaymentWindowHuman = null; }
+      return widgets.renderPaymentWindow({
+        orderName: orderName,
+        variantKey: { paymentMethod: 'DEFAULT', agreement: 'AGREEMENT' }
+      });
+    }).then(function (paymentWindow) {
+      tossPaymentWindowHuman = paymentWindow;
+      paymentWindow.on('paymentRequest', function () {
+        /* ※ 공개 문서 테스트 키(testMode)로는 실제 청구·승인이 일어나지 않습니다.
+           정식 키를 넣은 뒤에도 결제 최종 승인(confirm)은 서버(백엔드)에서 처리해야 합니다. */
+        widgets.requestPayment({
+          orderId: 'MS-' + Date.now(),
+          orderName: orderName,
+          successUrl: tossReturnUrlHuman('success.html'),
+          failUrl: tossReturnUrlHuman('fail.html')
+        }).catch(function (err) {
+          if (err && err.code === 'PAY_PROCESS_CANCELED') toast('결제가 취소되었어요');
+          else toast('결제창을 열지 못했어요 · 잠시 후 다시 시도해 주세요');
+        });
+      });
+      paymentWindow.on('cancel', function () { tossPaymentWindowHuman = null; });
+    }).catch(function () {
+      toast('토스페이먼츠 결제창을 열지 못했어요 · 잠시 후 다시 시도해 주세요');
+    }).then(function () {
+      tossOpeningHuman = false;
+    });
+  }, function () {
+    tossSdkPromise = null;
+    tossOpeningHuman = false;
+    toast('토스페이먼츠 결제창을 불러오지 못했습니다');
+  });
 }
 
 function unlockHumanDemo() {
